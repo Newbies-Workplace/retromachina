@@ -40,3 +40,6 @@ yarn-error.log*
 
 test-results
 *.log
+
+# Claude Code worktrees
+.claude/worktrees/

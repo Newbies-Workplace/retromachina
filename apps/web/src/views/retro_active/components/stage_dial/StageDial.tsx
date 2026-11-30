@@ -1,0 +1,91 @@
+import type React from "react";
+import type { RoomState } from "shared/model/retro/retro.events";
+import { cn } from "@/lib/utils";
+import { RETRO_STAGES } from "./stages";
+
+/** Width of one stage on the scale; the needle always sits in the middle. */
+const STAGE_WIDTH = 128;
+
+interface StageDialProps {
+  roomState: RoomState;
+  hasWarmup: boolean;
+  className?: string;
+}
+
+/**
+ * Radio-dial stage indicator: the needle stays centred and the scale with the
+ * stage names slides under it, so the component works at any width (narrow
+ * screens simply show fewer neighbouring stages). Help for the current stage
+ * lives beside the bottom toolbar (StageHelp).
+ */
+export const StageDial: React.FC<StageDialProps> = ({
+  roomState,
+  hasWarmup,
+  className,
+}) => {
+  const stages = RETRO_STAGES.filter(
+    (stage) => hasWarmup || stage.state !== "warmup",
+  );
+  const index = Math.max(
+    0,
+    stages.findIndex((stage) => stage.state === roomState),
+  );
+
+  return (
+    <div
+      className={cn("flex w-full min-w-0 items-center", className)}
+      data-testid="stage-dial"
+    >
+      <div
+        className={
+          "relative h-10 min-w-0 flex-1 overflow-hidden rounded-lg bg-display shadow-[inset_0_2px_6px_rgba(0,0,0,0.6)]"
+        }
+      >
+        <ol
+          aria-label="Etapy retrospektywy"
+          className={
+            "absolute inset-y-0 left-1/2 m-0 flex list-none p-0 transition-transform duration-500 ease-[cubic-bezier(.4,1.4,.5,1)] motion-reduce:transition-none bg-[repeating-linear-gradient(90deg,rgba(205,184,152,0.3)_0_1px,transparent_1px_12.8px)] bg-[length:100%_6px] bg-bottom bg-no-repeat"
+          }
+          style={{
+            transform: `translateX(${-(index * STAGE_WIDTH + STAGE_WIDTH / 2)}px)`,
+          }}
+        >
+          {stages.map((stage, i) => (
+            <li
+              key={stage.state}
+              aria-current={i === index ? "step" : undefined}
+              className={cn(
+                "relative flex shrink-0 justify-center pt-2 text-sm whitespace-nowrap after:absolute after:bottom-0 after:left-1/2 after:h-3 after:w-0.5 after:bg-[#cdb898aa]",
+                i === index && "font-semibold text-display-foreground",
+                i < index && "text-[#9fd8c6]",
+                i > index && "text-[#cdb898]",
+              )}
+              style={{ width: STAGE_WIDTH }}
+            >
+              {i < index && <span aria-hidden>✓&nbsp;</span>}
+              {stage.name}
+            </li>
+          ))}
+        </ol>
+        <span
+          aria-hidden
+          className={
+            "pointer-events-none absolute inset-y-0 left-0 w-1/5 bg-linear-to-r from-display to-transparent"
+          }
+        />
+        <span
+          aria-hidden
+          className={
+            "pointer-events-none absolute inset-y-0 right-0 w-1/5 bg-linear-to-l from-display to-transparent"
+          }
+        />
+        <span
+          aria-hidden
+          className={
+            "pointer-events-none absolute inset-y-1 left-1/2 w-[3px] -translate-x-1/2 rounded-sm bg-[#ff6a3d] shadow-[0_0_8px_#ff6a3d]"
+          }
+        />
+      </div>
+    </div>
+  );
+};

@@ -24,6 +24,7 @@ Use Node 26+ (see `.nvmrc`) and npm 11. Copy `.env.template` to `.env` before lo
 - `npm test --workspace=api`: run backend unit tests (wraps Jest with `--experimental-vm-modules`, needed for the ESM-only NestJS 12 packages).
 - `npm run format`: apply Biome formatting, import organization, and lint fixes.
 - `npm run storybook --workspace=web`: launch the component catalog on port 6006.
+- `npx react-doctor apps/web --scope changed --base origin/main --verbose`: check React code changed on the branch. The Husky `pre-push` hook runs it automatically; fix or justify its findings before pushing.
 
 ## Coding Style & Naming Conventions
 
@@ -35,4 +36,4 @@ Backend Jest tests live beside source as `*.spec.ts`. Playwright tests use `apps
 
 ## Commit & Pull Request Guidelines
 
-Use Conventional Commits: `feat: add archive filter` or `fix(api): reject expired invite`. Husky and commitlint validate messages. Keep commits focused. Pull requests should explain the change and verification, link issues, call out migrations or environment changes, and include screenshots for visible UI changes. Ensure Biome, builds, and relevant tests pass before review.
+Use Conventional Commits: `feat: add archive filter` or `fix(api): reject expired invite`. Husky and commitlint validate messages. Keep commits focused. Pull requests should explain the change and verification, link issues, call out migrations or environment changes, and include screenshots for visible UI changes. Ensure Biome, builds, React Doctor, and relevant tests pass before review.

@@ -61,7 +61,7 @@ const InAMomentSection: React.FC<{ groups: Group[] }> = ({ groups }) => {
     >
       <SidebarHeader>
         <span className={"text-xl overflow-hidden line-clamp-1"}>
-          Już za chwilę...
+          Następne tematy
         </span>
       </SidebarHeader>
 
@@ -78,7 +78,6 @@ const InAMomentSection: React.FC<{ groups: Group[] }> = ({ groups }) => {
             .map((group) => {
               return (
                 <CardGroup
-                  className={cn(group.votes.length === 0 && "opacity-40")}
                   columnId={"next"}
                   key={`${group.parentCardId}-in-a-moment`}
                   parentCardId={group.parentCardId}
@@ -139,13 +138,18 @@ const CurrentlyDiscussedGroupSection: React.FC<{ group: Group }> = ({
     <div className={"pt-4 mx-4 gap-4 flex flex-col grow scrollbar pb-25"}>
       <div className={"flex flex-row gap-2"}>
         <SidebarTrigger variant={"default"} />
-        <span>Aktualnie omawiany temat:</span>
+        <span
+          className={
+            "text-sm font-semibold uppercase tracking-wide text-muted-foreground"
+          }
+        >
+          Teraz omawiamy
+        </span>
       </div>
 
       <div
         className={cn(
-          "flex flex-col bg-card p-2.5 border rounded-2xl wrap-break-word whitespace-pre-line",
-          group.votes.length === 0 && "opacity-40",
+          "flex flex-col gap-1 bg-note p-4 sm:p-6 border-2 border-accent rounded-2xl shadow-md text-lg sm:text-xl wrap-break-word whitespace-pre-line",
         )}
       >
         {group.cards.map((card) => {
@@ -164,7 +168,11 @@ const CurrentlyDiscussedGroupSection: React.FC<{ group: Group }> = ({
           );
         })}
 
-        <span className={"flex justify-end items-end mt-auto text-sm"}>
+        <span
+          className={
+            "mt-auto flex items-end justify-end font-mono text-sm font-semibold text-muted-foreground"
+          }
+        >
           {group.votes.length}{" "}
           {pluralText(group.votes.length, {
             one: "głos",

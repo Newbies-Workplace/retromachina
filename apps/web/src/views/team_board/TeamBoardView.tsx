@@ -14,6 +14,7 @@ import {
 import { Column } from "@/components/molecules/column/Column";
 import { ColumnCards } from "@/components/molecules/dragndrop/ColumnCards";
 import { DraggableCard } from "@/components/molecules/dragndrop/DraggableCard";
+import { EmptyState } from "@/components/molecules/empty_state/EmptyState";
 import { UserAvatar } from "@/components/molecules/user_avatar/UserAvatar";
 import Navbar from "@/components/organisms/navbar/Navbar";
 import { AvatarGroup } from "@/components/ui/avatar";
@@ -164,7 +165,7 @@ export const TeamBoardView: React.FC = () => {
       >
         {board.columns
           ?.sort((a, b) => a.order - b.order)
-          .map((column) => (
+          .map((column, columnIndex) => (
             <Column
               key={column.id}
               columnData={{
@@ -186,6 +187,26 @@ export const TeamBoardView: React.FC = () => {
                 columnId={column.id}
                 onCardDropped={(action) => moveTask(action.cardId, column.id)}
               >
+                {columnIndex === 0 &&
+                  board.tasks.length === 0 &&
+                  !creatingTask && (
+                    <EmptyState
+                      data-testid="board-empty"
+                      className={"max-w-none p-4 shadow-none"}
+                      illustration={"cassette"}
+                      title={"Czysta kaseta"}
+                      description={
+                        "Na tablicy nie ma zadań. Action pointy z retro trafią tu same, możesz też dodać zadanie ręcznie."
+                      }
+                      action={
+                        <Button onClick={() => onCreateCardClick(column.id)}>
+                          <PlusIcon />
+                          Dodaj zadanie
+                        </Button>
+                      }
+                    />
+                  )}
+
                 {creatingTask &&
                   creatingTask?.columnId === column.id &&
                   (() => {

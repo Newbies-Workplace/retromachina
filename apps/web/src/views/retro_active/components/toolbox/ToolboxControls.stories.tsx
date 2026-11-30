@@ -18,6 +18,7 @@ const meta = {
     completeWarmup: () => {},
     nextRoomState: () => {},
     prevRoomState: () => {},
+    roomState: "reflection",
     nextDisabled: false,
     prevDisabled: false,
   },

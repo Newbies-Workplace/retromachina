@@ -18,14 +18,18 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
   return (
     <Backdrop onDismiss={onDismiss}>
       <div
+        role={"alertdialog"}
+        aria-modal
+        aria-labelledby={"confirm-dialog-title"}
         className={
-          "flex flex-col min-w-125 min-h-35 p-4 bg-background rounded-lg"
+          "flex w-[min(500px,calc(100vw-32px))] min-h-35 flex-col overflow-hidden rounded-xl border-2 border-walnut-deep bg-card text-card-foreground shadow-md"
         }
         onClick={(e) => e.stopPropagation()}
       >
         <div
+          id={"confirm-dialog-title"}
           className={
-            "bg-destructive -mt-4 -mx-4 p-4 rounded-t-lg font-bold text-lg"
+            "bg-linear-to-b from-walnut to-walnut-deep p-4 text-lg font-semibold text-secondary-foreground"
           }
         >
           {title}
@@ -33,19 +37,22 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
 
         <div className={"flex p-4"}>{content}</div>
 
-        <div className={"flex justify-center items-center gap-4 mt-auto mb-2"}>
+        <div className={"mt-auto flex items-center justify-end gap-3 p-4 pt-0"}>
           <Button
-            data-testId={"confirm-dialog-no"}
-            className={"grow"}
+            data-testid={"confirm-dialog-no"}
+            className={"min-w-24"}
+            variant={"outline"}
+            size={"lg"}
             onClick={onDismiss}
           >
             Nie
           </Button>
 
           <Button
-            data-testId={"confirm-dialog-yes"}
-            className={"grow"}
-            variant={"destructive"}
+            data-testid={"confirm-dialog-yes"}
+            className={"min-w-24"}
+            size={"lg"}
+            autoFocus
             onClick={onConfirmed}
           >
             Tak

@@ -113,7 +113,7 @@ export const Menu = ({ onOpenPreferences }: MenuProps) => {
         </DropdownMenuItem>
 
         <DropdownMenuItem className={menuItemClassName} asChild>
-          <Link to="/hero">
+          <Link to="/about">
             <InfoIcon className="text-current" />O aplikacji
           </Link>
         </DropdownMenuItem>

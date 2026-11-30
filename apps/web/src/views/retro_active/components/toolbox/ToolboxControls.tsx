@@ -17,7 +17,38 @@ import {
 import type { useRetro } from "@/context/retro/RetroContext.hook";
 import useClickOutside from "@/hooks/useClickOutside";
 import { pluralText } from "@/lib/pluralText";
+import { RETRO_STAGES } from "../stage_dial/StageDial";
 import { WarmupToolbarActions } from "./WarmupToolbarActions";
+
+const stageName = (state: RetroActions["roomState"]) =>
+  RETRO_STAGES.find((stage) => stage.state === state)?.name;
+
+const NEXT_STAGE: Partial<Record<RetroActions["roomState"], string>> = {
+  reflection: "group",
+  group: "vote",
+  vote: "discuss",
+};
+const PREV_STAGE: Partial<Record<RetroActions["roomState"], string>> = {
+  reflection: "warmup",
+  group: "reflection",
+  vote: "group",
+  discuss: "vote",
+};
+
+export function navigationLabels(roomState: RetroActions["roomState"]) {
+  const next = NEXT_STAGE[roomState];
+  const prev = PREV_STAGE[roomState];
+  return {
+    next:
+      roomState === "discuss"
+        ? "Następny temat"
+        : `Dalej: ${stageName(next as RetroActions["roomState"]) ?? "następny etap"}`,
+    prev:
+      roomState === "discuss"
+        ? "Poprzedni temat"
+        : `Wróć: ${stageName(prev as RetroActions["roomState"]) ?? "poprzedni etap"}`,
+  };
+}
 
 type RetroActions = ReturnType<typeof useRetro>;
 type NavigationProps = Pick<
@@ -27,6 +58,7 @@ type NavigationProps = Pick<
   | "completeWarmup"
   | "nextRoomState"
   | "prevRoomState"
+  | "roomState"
 > & {
   isAdmin: boolean;
   isWarmup: boolean;
@@ -41,9 +73,11 @@ export function ToolboxNavigation({
   completeWarmup,
   nextRoomState,
   prevRoomState,
+  roomState,
   nextDisabled,
   prevDisabled,
 }: NavigationProps) {
+  const labels = navigationLabels(roomState);
   if (isWarmup) {
     if (isAdmin) {
       const canContinueWarmup =
@@ -66,7 +100,8 @@ export function ToolboxNavigation({
             <TooltipTrigger
               render={
                 <Button
-                  className="h-full grow p-0"
+                  className="h-full min-w-0 shrink grow p-0"
+                  variant="secondary"
                   size="sm"
                   aria-label="Poprzedni etap"
                   data-testid="prev-stage"
@@ -82,7 +117,7 @@ export function ToolboxNavigation({
             <TooltipTrigger
               render={
                 <Button
-                  className="h-full grow p-0"
+                  className="h-full min-w-0 shrink grow p-0"
                   aria-label={continueWarmupLabel}
                   disabled={!canContinueWarmup}
                   onClick={continueWarmup}
@@ -103,7 +138,8 @@ export function ToolboxNavigation({
           <TooltipTrigger
             render={
               <Button
-                className="h-full grow p-0"
+                className="h-full min-w-0 shrink grow p-0"
+                variant="secondary"
                 size="sm"
                 aria-label="Poprzedni etap"
                 data-testid="prev-stage"
@@ -114,13 +150,13 @@ export function ToolboxNavigation({
           >
             <ArrowLeftIcon className="size-6" />
           </TooltipTrigger>
-          <TooltipContent>Poprzedni etap</TooltipContent>
+          <TooltipContent>{labels.prev}</TooltipContent>
         </Tooltip>
         <Tooltip>
           <TooltipTrigger
             render={
               <Button
-                className="h-full grow p-0"
+                className="h-full min-w-0 shrink grow p-0"
                 aria-label="Następny etap"
                 data-testid="next-stage"
                 disabled={nextDisabled}
@@ -130,7 +166,7 @@ export function ToolboxNavigation({
           >
             <ArrowRightIcon className="size-6" />
           </TooltipTrigger>
-          <TooltipContent>Następny etap</TooltipContent>
+          <TooltipContent>{labels.next}</TooltipContent>
         </Tooltip>
       </div>
     );
@@ -192,7 +228,7 @@ export function ToolboxVoteControl({
       </Tooltip>
       {isVoteOpen && (
         <div
-          className="absolute bottom-[calc(100%+1.5rem)] flex flex-col rounded-xl bg-card p-2 shadow-md"
+          className="absolute bottom-[calc(100%+1.5rem)] flex flex-col rounded-xl border-2 border-accent bg-popover p-2 text-popover-foreground shadow-md"
           ref={votePopover}
         >
           <div className="text-center text-sm">
@@ -203,7 +239,7 @@ export function ToolboxVoteControl({
             })}{" "}
             na osobę
           </div>
-          <div className="flex h-[30px] w-full justify-between gap-2 bg-card pt-1">
+          <div className="flex h-[30px] w-full justify-between gap-2 pt-1">
             <Button
               className="grow"
               size="sm"
@@ -215,7 +251,7 @@ export function ToolboxVoteControl({
             </Button>
             <div
               data-testid="vote-limit-value"
-              className="flex h-[30px] min-w-[50px] items-center justify-center rounded bg-background"
+              className="flex h-[30px] min-w-[50px] items-center justify-center rounded bg-display font-mono text-display-foreground"
             >
               {maxVotes}
             </div>
@@ -273,7 +309,7 @@ export function ToolboxSecondaryAction({
     return (
       <Button
         ref={shelfButtonRef}
-        className="relative flex size-full flex-col items-center justify-center gap-4 border-2 border-primary border-dashed bg-background text-foreground"
+        className="relative flex size-full flex-col items-center justify-center gap-4 border-2 border-accent border-dashed bg-note px-1 text-xs text-foreground sm:text-sm"
         aria-label="Otwórz wrzutki"
         onClick={onOpenShelf}
       >

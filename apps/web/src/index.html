@@ -1,12 +1,158 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pl">
   <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Retrospektywy online i planning poker | Retromachine</title>
+    <meta name="description" content="Darmowe narzędzie do retrospektyw online po polsku: koło rozgrzewki, prywatna refleksja, głosowanie, action pointy na tablicy zadań i planning poker. Bez instalacji." />
+    <link rel="canonical" href="https://retromachine.eu/" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="google-site-verification" content="n1VZq-cLr8FEb86Lysz431d3cs150mjJ8-34JvC-KRk" />
+    <meta name="theme-color" content="#8a5a3b" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#3b2a1f" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pl_PL" />
+    <meta property="og:site_name" content="Retromachine" />
+    <meta property="og:url" content="https://retromachine.eu/" />
+    <meta property="og:title" content="Retrospektywy online, na które zespół czeka" />
+    <meta property="og:description" content="Rozgrzewka, refleksja, głosowanie i action pointy, które trafiają na tablicę zadań. Do tego planning poker online. Za darmo, po polsku." />
+    <meta property="og:image" content="https://retromachine.eu/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Retromachine: retrospektywy online. Zrzut etapu dyskusji z action pointami." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Retrospektywy online, na które zespół czeka" />
+    <meta name="twitter:description" content="Darmowe narzędzie do retrospektyw i planning pokera po polsku." />
+    <meta name="twitter:image" content="https://retromachine.eu/og-image.png" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="favicon.ico" sizes="any" />
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Retromachine</title>
+    <link rel="manifest" href="/site.webmanifest" />
+    <script>
+      // Hide the prerendered landing page for returning users before the app
+      // mounts (it would otherwise flash before the dashboard renders).
+      try {
+        if (localStorage.getItem("Bearer")) document.documentElement.dataset.auth = "1";
+      } catch (_) {}
+    </script>
+    <style>
+      html[data-auth] [data-prerendered] { display: none; }
+    </style>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://retromachine.eu/#org",
+            "name": "Newbies",
+            "url": "https://newbies.pl"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://retromachine.eu/#website",
+            "url": "https://retromachine.eu/",
+            "name": "Retromachine",
+            "inLanguage": "pl-PL",
+            "publisher": {
+              "@id": "https://retromachine.eu/#org"
+            }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://retromachine.eu/#app",
+            "name": "Retromachine",
+            "url": "https://retromachine.eu/",
+            "description": "Narzędzie do retrospektyw online po polsku: koło rozgrzewki, prywatna refleksja, grupowanie, głosowanie, action pointy na tablicy zadań zespołu oraz planning poker online.",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Web",
+            "inLanguage": "pl-PL",
+            "image": "https://retromachine.eu/og-image.png",
+            "featureList": [
+              "Koło rozgrzewki z grami zespołowymi",
+              "Prywatna refleksja",
+              "Grupowanie kart",
+              "Głosowanie na tematy",
+              "Dyskusja z zegarem",
+              "Action pointy na tablicy zadań zespołu",
+              "Planning poker online z własnymi taliami",
+              "21 szablonów retrospektyw",
+              "Tryb nocny"
+            ],
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "PLN"
+            },
+            "publisher": {
+              "@id": "https://retromachine.eu/#org"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://retromachine.eu/#faq",
+            "inLanguage": "pl-PL",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Czy Retromachine jest darmowe?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Tak. Zakładasz zespół, zapraszasz ludzi i prowadzicie retrospektywy online bez opłat."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Jak zaprosić zespół na retrospektywę online?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Prowadzący generuje link zaproszenia w ustawieniach zespołu i wysyła go np. na czacie. Osoba z linkiem loguje się kontem Google i od razu dołącza do zespołu."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Czy uczestnicy muszą coś instalować?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Nie. Retromachine działa w przeglądarce na komputerze i na telefonie."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Czy inni widzą moje karty, zanim skończę pisać?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Nie. Podczas refleksji zespół widzi tylko liczbę Twoich kart. Ich treść pojawia się dla wszystkich dopiero na etapie grupowania."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Czy mogę używać Retromachine do planning pokera?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Tak. Każdy zespół ma własny stół do planning pokera online z gotową talią kart i możliwością dodania własnych talii."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Co dzieje się z action pointami po retrospektywie?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Trafiają na tablicę zadań zespołu. Możesz przypisać im właściciela, przesuwać je między kolumnami i rozliczyć na kolejnym retro."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Jakie dane o mnie przechowujecie?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Do logowania potrzebujemy imienia, adresu e-mail i zdjęcia profilowego z konta Google. Szczegóły opisuje polityka prywatności na stronie retromachine.eu/privacy."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <main id="root"></main>

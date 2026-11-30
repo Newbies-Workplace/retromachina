@@ -1,0 +1,10 @@
+{
+  "name": "Retromachine",
+  "short_name": "Retromachine",
+  "lang": "pl",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4eedc",
+  "theme_color": "#8a5a3b",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

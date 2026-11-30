@@ -1,0 +1,9 @@
+User-agent: *
+Disallow: /retro/
+Disallow: /team/
+Disallow: /invitation/
+Disallow: /loading
+Disallow: /signin
+Allow: /
+
+Sitemap: https://retromachine.eu/sitemap.xml

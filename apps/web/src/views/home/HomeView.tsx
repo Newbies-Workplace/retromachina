@@ -1,7 +1,7 @@
 import { HandshakeIcon } from "lucide-react";
 import React, { useState } from "react";
 import { useNavigate } from "react-router";
-import NotFoundSvg from "@/assets/images/not-found.svg";
+import { EmptyState } from "@/components/molecules/empty_state/EmptyState";
 import { TeamCard } from "@/components/molecules/team_retro_list/TeamCard";
 import { AnimatedBackground } from "@/components/organisms/animated_background/AnimatedBackground";
 import Navbar from "@/components/organisms/navbar/Navbar";
@@ -27,7 +27,7 @@ export const HomeView: React.FC = () => {
       <AnimatedBackground
         contentClassName={"flex w-full max-w-6xl justify-center"}
       >
-        {user?.teams?.length === 0 && <EmptyState />}
+        {user?.teams?.length === 0 && <NoTeamsState />}
 
         {user?.teams?.length !== 0 && (
           <div
@@ -57,31 +57,23 @@ export const HomeView: React.FC = () => {
   );
 };
 
-const EmptyState: React.FC = () => {
+const NoTeamsState: React.FC = () => {
   const navigate = useNavigate();
 
   return (
-    <div
-      className={
-        "flex flex-col grow items-center justify-center gap-4 m-8 p-4 bg-card rounded-2xl pointer-events-auto max-w-lg"
+    <EmptyState
+      className={"m-8"}
+      illustration={"radio"}
+      title={"Cisza w eterze"}
+      description={
+        "Nie należysz jeszcze do żadnego zespołu. Załóż własny albo poproś kogoś o link z zaproszeniem."
       }
-    >
-      <NotFoundSvg />
-
-      <div className={"flex flex-col justify-center items-center gap-4"}>
-        <span className={"text-xl font-bold"}>
-          Nie jesteś członkiem żadnego Zespołu!
-        </span>
-        <span>
-          Stwórz nowy zespół lub poczekaj na zaproszenie od innego członka
-          retromachiny!
-        </span>
-
+      action={
         <Button onClick={() => navigate("/team/create")}>
           <HandshakeIcon />
-          Stwórz Zespół
+          Stwórz zespół
         </Button>
-      </div>
-    </div>
+      }
+    />
   );
 };

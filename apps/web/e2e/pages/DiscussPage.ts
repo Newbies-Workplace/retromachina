@@ -9,7 +9,7 @@ export class DiscussPage extends RetroActivePage {
 
   constructor(page: Page) {
     super(page);
-    this.currentTopicLabel = page.getByText("Aktualnie omawiany temat:");
+    this.currentTopicLabel = page.getByText("Teraz omawiamy");
     this.newActionPointInput = page.getByPlaceholder("Nowy action point...");
     this.votedBadge = page.getByText("zagłosowałeś/aś na ten temat");
     // Action points are the only cards with a delete button in this phase.
@@ -26,11 +26,11 @@ export class DiscussPage extends RetroActivePage {
       .last();
   }
 
-  /** "Już za chwilę..." sidebar listing remaining topics. */
+  /** "Następne tematy" sidebar listing remaining topics. */
   upcomingSidebar() {
     return this.page
       .locator('[data-sidebar="sidebar"]')
-      .filter({ hasText: "Już za chwilę..." });
+      .filter({ hasText: "Następne tematy" });
   }
 
   actionPointWithText(text: string) {

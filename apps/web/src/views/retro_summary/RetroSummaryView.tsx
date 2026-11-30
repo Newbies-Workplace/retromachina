@@ -30,14 +30,14 @@ export const RetroSummaryView = () => {
       users.filter(
         (user) => tasks.filter((task) => task.ownerId === user.id).length !== 0,
       ),
-    [users],
+    [users, tasks],
   );
   const userWithoutTasks = useMemo(
     () =>
       users.filter(
         (user) => tasks.filter((task) => task.ownerId === user.id).length === 0,
       ),
-    [users],
+    [users, tasks],
   );
   const unassignedTasks = useMemo(
     () => tasks.filter((task) => !task.ownerId),
@@ -71,6 +71,23 @@ export const RetroSummaryView = () => {
           </PageCardHeader>
 
           <PageCardContent className={"grow justify-between"}>
+            <dl
+              data-testid="summary-stats"
+              className={
+                "m-0 mb-4 grid w-full grid-cols-1 gap-3 sm:grid-cols-3"
+              }
+            >
+              <SummaryStat label={"Action pointy"} value={tasks.length} />
+              <SummaryStat
+                label={"Osoby z zadaniami"}
+                value={`${userWithTasks.length}/${users.length}`}
+              />
+              <SummaryStat
+                label={"Bez właściciela"}
+                value={unassignedTasks.length}
+              />
+            </dl>
+
             {userWithTasks.map((user) => {
               const userTasks = tasks.filter(
                 (task) => task.ownerId === user.id,
@@ -111,7 +128,11 @@ export const RetroSummaryView = () => {
 
             {unassignedTasks.length !== 0 && (
               <div className={"flex flex-col gap-4 w-full pt-4"}>
-                <div className={"flex flex-row justify-center flex-wrap gap-4"}>
+                <div
+                  className={
+                    "flex flex-row justify-center flex-wrap gap-4 font-semibold"
+                  }
+                >
                   Nieprzypisane zadania
                 </div>
 
@@ -171,3 +192,22 @@ export const RetroSummaryView = () => {
     </>
   );
 };
+
+const SummaryStat = ({
+  label,
+  value,
+}: {
+  label: string;
+  value: number | string;
+}) => (
+  <div
+    className={
+      "flex flex-col gap-1 rounded-xl bg-display p-3 text-display-foreground shadow-[inset_0_2px_6px_rgba(0,0,0,0.6)]"
+    }
+  >
+    <dt className={"text-xs uppercase tracking-wide text-[#cdb898]"}>
+      {label}
+    </dt>
+    <dd className={"m-0 font-mono text-2xl font-semibold"}>{value}</dd>
+  </div>
+);

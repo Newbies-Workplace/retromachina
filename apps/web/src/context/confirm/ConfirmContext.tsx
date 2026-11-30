@@ -1,4 +1,3 @@
-import { AnimatePresence, domAnimation, LazyMotion } from "motion/react";
 import { createContext, FC, ReactNode, useState } from "react";
 import {
   ConfirmDialog,
@@ -25,23 +24,19 @@ export const ConfirmProvider: FC<{ children?: ReactNode | undefined }> = (
   return (
     <ConfirmContext.Provider value={{ showConfirm }}>
       {props.children}
-      <LazyMotion features={domAnimation}>
-        <AnimatePresence>
-          {confirmProps && (
-            <ConfirmDialog
-              {...confirmProps}
-              onConfirmed={() => {
-                confirmProps.onConfirmed?.();
-                setConfirmProps(undefined);
-              }}
-              onDismiss={() => {
-                confirmProps.onDismiss?.();
-                setConfirmProps(undefined);
-              }}
-            />
-          )}
-        </AnimatePresence>
-      </LazyMotion>
+      {confirmProps && (
+        <ConfirmDialog
+          {...confirmProps}
+          onConfirmed={() => {
+            confirmProps.onConfirmed?.();
+            setConfirmProps(undefined);
+          }}
+          onDismiss={() => {
+            confirmProps.onDismiss?.();
+            setConfirmProps(undefined);
+          }}
+        />
+      )}
     </ConfirmContext.Provider>
   );
 };

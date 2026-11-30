@@ -1,6 +1,12 @@
 import type React from "react";
-import { Backdrop } from "@/components/molecules/backdrop/Backdrop";
 import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 
 export interface ConfirmDialogProps {
   title: string;
@@ -9,6 +15,7 @@ export interface ConfirmDialogProps {
   onDismiss?: () => void;
 }
 
+/** Yes/No question on top of the shared dialog: "Tak" is the primary action. */
 export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
   title,
   content,
@@ -16,28 +23,24 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
   onDismiss,
 }) => {
   return (
-    <Backdrop onDismiss={onDismiss}>
-      <div
+    <Dialog
+      open
+      onOpenChange={(open) => {
+        if (!open) onDismiss?.();
+      }}
+    >
+      <DialogContent
         role={"alertdialog"}
-        aria-modal
-        aria-labelledby={"confirm-dialog-title"}
-        className={
-          "flex w-[min(500px,calc(100vw-32px))] min-h-35 flex-col overflow-hidden rounded-xl border-2 border-walnut-deep bg-card text-card-foreground shadow-md"
-        }
-        onClick={(e) => e.stopPropagation()}
+        showCloseButton={false}
+        className={"sm:max-w-md"}
       >
-        <div
-          id={"confirm-dialog-title"}
-          className={
-            "bg-linear-to-b from-walnut to-walnut-deep p-4 text-lg font-semibold text-secondary-foreground"
-          }
-        >
-          {title}
-        </div>
+        <DialogHeader>
+          <DialogTitle>{title}</DialogTitle>
+        </DialogHeader>
 
-        <div className={"flex p-4"}>{content}</div>
+        <p className={"m-0 text-base"}>{content}</p>
 
-        <div className={"mt-auto flex items-center justify-end gap-3 p-4 pt-0"}>
+        <DialogFooter className={"bg-transparent border-t-0 pt-0"}>
           <Button
             data-testid={"confirm-dialog-no"}
             className={"min-w-24"}
@@ -57,8 +60,8 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
           >
             Tak
           </Button>
-        </div>
-      </div>
-    </Backdrop>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   );
 };

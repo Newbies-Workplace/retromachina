@@ -17,38 +17,8 @@ import {
 import type { useRetro } from "@/context/retro/RetroContext.hook";
 import useClickOutside from "@/hooks/useClickOutside";
 import { pluralText } from "@/lib/pluralText";
-import { RETRO_STAGES } from "../stage_dial/StageDial";
+import { navigationLabels } from "../stage_dial/stages";
 import { WarmupToolbarActions } from "./WarmupToolbarActions";
-
-const stageName = (state: RetroActions["roomState"]) =>
-  RETRO_STAGES.find((stage) => stage.state === state)?.name;
-
-const NEXT_STAGE: Partial<Record<RetroActions["roomState"], string>> = {
-  reflection: "group",
-  group: "vote",
-  vote: "discuss",
-};
-const PREV_STAGE: Partial<Record<RetroActions["roomState"], string>> = {
-  reflection: "warmup",
-  group: "reflection",
-  vote: "group",
-  discuss: "vote",
-};
-
-export function navigationLabels(roomState: RetroActions["roomState"]) {
-  const next = NEXT_STAGE[roomState];
-  const prev = PREV_STAGE[roomState];
-  return {
-    next:
-      roomState === "discuss"
-        ? "Następny temat"
-        : `Dalej: ${stageName(next as RetroActions["roomState"]) ?? "następny etap"}`,
-    prev:
-      roomState === "discuss"
-        ? "Poprzedni temat"
-        : `Wróć: ${stageName(prev as RetroActions["roomState"]) ?? "poprzedni etap"}`,
-  };
-}
 
 type RetroActions = ReturnType<typeof useRetro>;
 type NavigationProps = Pick<

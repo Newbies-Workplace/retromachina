@@ -3,57 +3,10 @@ import { CircleHelpIcon } from "lucide-react";
 import type React from "react";
 import type { RoomState } from "shared/model/retro/retro.events";
 import { cn } from "@/lib/utils";
+import { RETRO_STAGES } from "./stages";
 
 /** Width of one stage on the scale; the needle always sits in the middle. */
 const STAGE_WIDTH = 128;
-
-type StageInfo = {
-  state: RoomState;
-  name: string;
-  you: string;
-  facilitator: string;
-  tip: string;
-};
-
-export const RETRO_STAGES: StageInfo[] = [
-  {
-    state: "warmup",
-    name: "Rozgrzewka",
-    you: "Kręcimy kołem i gramy w wylosowaną grę na rozluźnienie.",
-    facilitator:
-      "Uruchamia losowanie, wkleja link do pokoju gry i przechodzi do retro.",
-    tip: "Rozgrzewkę można pominąć przy tworzeniu retrospektywy.",
-  },
-  {
-    state: "reflection",
-    name: "Refleksja",
-    you: "Zapisz swoje obserwacje w kolumnach. Reszta zespołu widzi tylko ich liczbę.",
-    facilitator:
-      "Pilnuje czasu i przechodzi dalej, gdy pasek gotowości jest pełny.",
-    tip: "Enter zapisuje kartę. Pomysły ze sprintu czekają we Wrzutkach.",
-  },
-  {
-    state: "group",
-    name: "Grupowanie",
-    you: "Połącz karty o tym samym temacie: przeciągnij jedną na drugą.",
-    facilitator: "Może przestawiać karty całego zespołu i kolejność kolumn.",
-    tip: "Upuść kartę obok grupy, żeby ją z niej wyjąć.",
-  },
-  {
-    state: "vote",
-    name: "Głosowanie",
-    you: "Rozdaj swoje głosy na tematy, o których chcesz porozmawiać.",
-    facilitator: "Ustala limit głosów przyciskiem z kciukiem w toolbarze.",
-    tip: "Na jeden temat możesz oddać kilka głosów.",
-  },
-  {
-    state: "discuss",
-    name: "Dyskusja",
-    you: "Rozmawiamy o tematach od najwyżej ocenionych i zapisujemy action pointy.",
-    facilitator: "Przełącza tematy strzałkami i kończy retro flagą.",
-    tip: "Kliknij avatar na action poincie, żeby wybrać właściciela.",
-  },
-];
 
 interface StageDialProps {
   roomState: RoomState;

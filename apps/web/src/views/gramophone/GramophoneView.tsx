@@ -18,7 +18,7 @@ export const GramophoneView: React.FC = () => {
       <AnimatedBackground contentClassName="inset-0 flex">
         <div className="relative z-10 flex min-h-0 flex-1 flex-col items-center overflow-y-auto px-4 py-8">
           <section className="flex w-full max-w-2xl flex-col overflow-hidden rounded-xl border-2 border-walnut-deep bg-card text-card-foreground shadow-lg">
-            <header className="bg-linear-to-b from-walnut to-walnut-deep px-5 py-4 text-secondary-foreground">
+            <header className="bg-walnut px-5 py-4 text-secondary-foreground">
               <h1 className="font-harlow-solid-italic text-4xl">Gramofon</h1>
               <p className="mt-1 text-sm text-secondary-foreground/85">
                 Muzyka w tle do pisania kartek. Przeciągnij płytę na talerz,

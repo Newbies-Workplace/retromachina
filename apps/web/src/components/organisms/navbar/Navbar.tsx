@@ -36,7 +36,7 @@ const Navbar: React.FC<NavbarProps> = ({
   return (
     <header
       className={
-        "sticky top-0 left-0 z-30 flex w-full shrink-0 flex-col bg-linear-to-b from-walnut to-walnut-deep pb-1 shadow-sm"
+        "sticky top-0 left-0 z-30 flex w-full shrink-0 flex-col bg-walnut pb-1 shadow-sm"
       }
     >
       <div

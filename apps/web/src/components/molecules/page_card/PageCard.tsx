@@ -22,7 +22,10 @@ export const PageCardHeader: React.FC<React.ComponentProps<"div">> = ({
 }) => {
   return (
     <div
-      className={cn("bg-primary p-4 pb-2 font-bold text-lg", className)}
+      className={cn(
+        "bg-walnut p-4 pb-2 font-bold text-lg text-secondary-foreground",
+        className,
+      )}
       {...props}
     />
   );

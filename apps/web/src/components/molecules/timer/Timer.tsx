@@ -63,7 +63,7 @@ export const Timer: React.FC<TimerProps> = ({
     // Tape counter: dark display with mono digits.
     "flex items-center justify-center h-9 w-25 rounded-lg bg-display font-mono text-xl font-semibold tabular-nums text-display-foreground shadow-[inset_0_2px_6px_rgba(0,0,0,0.6)] select-none",
     variant === "expires" && "text-[#ff8a5c] animate-timer-blink",
-    variant === "end" && "bg-destructive text-white",
+    variant === "end" && "bg-destructive text-destructive-foreground",
     onClick &&
       "cursor-pointer hover:brightness-125 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
   );

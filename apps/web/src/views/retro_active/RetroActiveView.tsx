@@ -26,7 +26,6 @@ import { useTeamRole } from "@/hooks/useTeamRole";
 import { cn } from "@/lib/utils";
 import { uuidv4 } from "@/lib/uuid";
 import { RetroTimer } from "@/views/retro_active/components/retro_timer/RetroTimer";
-import { StageDial } from "@/views/retro_active/components/stage_dial/StageDial";
 import { Toolbox } from "@/views/retro_active/components/toolbox/Toolbox";
 import { DiscussView } from "@/views/retro_active/discuss/DiscussView";
 import { GroupView } from "@/views/retro_active/group/GroupView";
@@ -38,7 +37,7 @@ export const RetroActiveView: React.FC = () => {
   const navigate = useNavigate();
   const { roomState, retroId, activeUsers, teamUsers } = useRetro();
   const { user } = useUser();
-  const { ready, teamId, warmup } = useRetro();
+  const { ready, teamId } = useRetro();
   const { team } = useTeamData(teamId);
   const { playAudio } = useAudio();
   const { isAdmin } = useTeamRole(teamId ?? "");
@@ -126,11 +125,6 @@ export const RetroActiveView: React.FC = () => {
         avatarProps={{
           isReady: ready,
         }}
-        centerContent={
-          roomState ? (
-            <StageDial roomState={roomState} hasWarmup={!!warmup} />
-          ) : undefined
-        }
         topContent={
           <>
             <div className={"flex flex-row gap-2 sm:gap-4"}>

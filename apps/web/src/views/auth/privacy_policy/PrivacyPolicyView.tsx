@@ -4,7 +4,7 @@ import { Link } from "react-router";
 export const PrivacyPolicyView = () => {
   return (
     <div className="privacy-page min-h-0 flex-1 overflow-y-auto bg-background">
-      <header className="flex items-center gap-4 bg-linear-to-b from-walnut to-walnut-deep px-4 py-3 text-secondary-foreground">
+      <header className="flex items-center gap-4 bg-walnut px-4 py-3 text-secondary-foreground">
         <Link to="/" className="font-harlow-solid-italic text-3xl">
           Retromachine
         </Link>

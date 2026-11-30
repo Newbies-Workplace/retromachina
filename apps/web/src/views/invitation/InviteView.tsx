@@ -71,11 +71,7 @@ export const InviteView: React.FC = () => {
           }
           aria-labelledby={"invite-title"}
         >
-          <div
-            className={
-              "bg-linear-to-b from-walnut to-walnut-deep px-5 py-4 text-secondary-foreground"
-            }
-          >
+          <div className={"bg-walnut px-5 py-4 text-secondary-foreground"}>
             <h1 id={"invite-title"} className={"m-0 text-lg font-semibold"}>
               Zaproszenie do zespołu
             </h1>

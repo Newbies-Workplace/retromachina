@@ -19,6 +19,7 @@ import { useTeamRole } from "@/hooks/useTeamRole";
 import { groupCards } from "@/lib/groupCards";
 import { pluralText } from "@/lib/pluralText";
 import { useReflectionCardStore } from "@/store/useReflectionCardStore";
+import { StageHelp } from "@/views/retro_active/components/stage_dial/StageHelp";
 import { ReflectionCardsShelf } from "@/views/retro_active/components/toolbox/ReflectionCardsShelf";
 import { ToolboxSlotMachine } from "@/views/retro_active/components/toolbox/ToolboxSlotMachine";
 import { WarmupToolbarActions } from "@/views/retro_active/components/toolbox/WarmupToolbarActions";
@@ -333,8 +334,16 @@ export const Toolbox: React.FC = () => {
       <TooltipProvider delay={700}>
         <div
           data-testid="retro-toolbar"
-          className="relative mx-auto grid w-full max-w-3xl grid-cols-7 gap-2 rounded-t-2xl border-2 border-b-0 border-walnut-deep bg-linear-to-b from-walnut to-walnut-deep p-2 shadow-lg pointer-events-auto"
+          className="relative mx-auto grid w-full max-w-3xl grid-cols-7 gap-2 rounded-t-2xl border-2 border-b-0 border-walnut-deep bg-walnut p-2 shadow-lg pointer-events-auto"
         >
+          {roomState && (
+            <StageHelp
+              roomState={roomState}
+              className={
+                "absolute bottom-full left-2 mb-2 min-[1120px]:right-full min-[1120px]:bottom-3 min-[1120px]:left-auto min-[1120px]:mr-3 min-[1120px]:mb-0"
+              }
+            />
+          )}
           {toolbarSlotKeys.map((slotKey, index) => {
             if (isWarmupDrawAction && index === TOOLBAR_SLOT.roomAction) {
               return null;

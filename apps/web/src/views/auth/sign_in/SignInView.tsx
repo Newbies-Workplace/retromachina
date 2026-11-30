@@ -43,7 +43,7 @@ export const SignInView: React.FC = () => {
       >
         <div
           className={
-            "flex flex-col items-center gap-1 bg-linear-to-b from-walnut to-walnut-deep px-6 py-8 text-secondary-foreground"
+            "flex flex-col items-center gap-1 bg-walnut px-6 py-8 text-secondary-foreground"
           }
         >
           <Link

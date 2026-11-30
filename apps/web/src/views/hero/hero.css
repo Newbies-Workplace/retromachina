@@ -83,7 +83,7 @@
 .hero .hm-dial li { padding: 3px 9px; font-size: 12.5px; border-radius: 999px; border: 1px solid rgba(244, 238, 220, .35); white-space: nowrap; }
 .hero .hm-dial li[aria-current="step"] { background: var(--hm-mustard); border-color: var(--hm-mustard); color: var(--hm-ink); font-weight: 600; }
 .hero .hm-dial .hm-num { margin-left: auto; background: var(--hm-ink); color: var(--hm-mustard); border-radius: 8px; padding: 2px 10px; font-size: 15px; }
-.hero .hm-knob { position: absolute; top: -14px; right: 28px; width: 44px; height: 44px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #f6d48a, var(--hm-mustard) 55%, #b9821f); box-shadow: 0 6px 12px -4px rgba(42, 29, 20, .6); }
+.hero .hm-knob { position: absolute; top: -14px; right: 28px; width: 44px; height: 44px; border-radius: 50%; background: var(--hm-mustard); box-shadow: 0 6px 12px -4px rgba(42, 29, 20, .6); }
 
 /* trust strip */
 .hero .hm-strip { border-top: 1px solid var(--hm-line); border-bottom: 1px solid var(--hm-line); background: var(--hm-card); }

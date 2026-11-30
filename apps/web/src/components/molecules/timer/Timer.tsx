@@ -59,19 +59,31 @@ export const Timer: React.FC<TimerProps> = ({
     };
   }, [timerEnds, onTimerEnd]);
 
+  const className = cn(
+    // Tape counter: dark display with mono digits.
+    "flex items-center justify-center h-9 w-25 rounded-lg bg-display font-mono text-xl font-semibold tabular-nums text-display-foreground shadow-[inset_0_2px_6px_rgba(0,0,0,0.6)] select-none",
+    variant === "expires" && "text-[#ff8a5c] animate-timer-blink",
+    variant === "end" && "bg-destructive text-white",
+    onClick &&
+      "cursor-pointer hover:brightness-125 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+  );
+
+  if (onClick) {
+    return (
+      <button
+        type={"button"}
+        className={className}
+        data-testid="timer-display"
+        aria-label={`Timer ${timeText}, ustaw czas`}
+        onClick={onClick}
+      >
+        {timeText}
+      </button>
+    );
+  }
+
   return (
-    <div
-      className={cn(
-        "flex items-center justify-center h-9 w-25 rounded-lg border-2 bg-background text-xl font-bold select-none",
-        variant === "expires" &&
-          "text-destructive border-destructive animate-timer-blink",
-        variant === "end" && "bg-destructive text-background border-background",
-        onClick && "cursor-pointer hover:opacity-70",
-      )}
-      data-testid="timer-display"
-      role={onClick ? "button" : undefined}
-      onClick={onClick}
-    >
+    <div className={className} data-testid="timer-display">
       {timeText}
     </div>
   );

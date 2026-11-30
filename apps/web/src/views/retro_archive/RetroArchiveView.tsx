@@ -12,6 +12,7 @@ import {
 import Navbar from "@/components/organisms/navbar/Navbar";
 import { ResponsivePageLayout } from "@/components/organisms/responsive_page_layout/ResponsivePageLayout";
 import { useTeam } from "@/hooks/useTeamRole";
+import { pluralText } from "@/lib/pluralText";
 
 export const RetroArchiveView = () => {
   const navigate = useNavigate();
@@ -41,7 +42,7 @@ export const RetroArchiveView = () => {
       <ResponsivePageLayout>
         <PageCard className="max-w-6xl">
           <PageCardHeader className={"text-2xl"} data-testid="archive-header">
-            Archiwum
+            Archiwum{team ? ` · ${team.name}` : ""}
           </PageCardHeader>
 
           {isLoaded && retros.length === 0 && (
@@ -123,7 +124,34 @@ export const RetroArchiveView = () => {
                     </span>{" "}
                     <span className={"text-sm text-muted-foreground"}>
                       {date.format("HH:mm")}
-                    </span>
+                    </span>{" "}
+                    {retro.stats && (
+                      <span
+                        className={
+                          "mt-1 w-full border-t-2 border-dashed border-border pt-1 font-mono text-xs text-muted-foreground"
+                        }
+                        data-testid="retro-stats"
+                      >
+                        {retro.stats.cards}{" "}
+                        {pluralText(retro.stats.cards, {
+                          one: "karta",
+                          few: "karty",
+                          other: "kart",
+                        })}{" "}
+                        · {retro.stats.topics}{" "}
+                        {pluralText(retro.stats.topics, {
+                          one: "temat",
+                          few: "tematy",
+                          other: "tematów",
+                        })}{" "}
+                        · {retro.stats.votes}{" "}
+                        {pluralText(retro.stats.votes, {
+                          one: "głos",
+                          few: "głosy",
+                          other: "głosów",
+                        })}
+                      </span>
+                    )}
                   </button>
                 );
               })}

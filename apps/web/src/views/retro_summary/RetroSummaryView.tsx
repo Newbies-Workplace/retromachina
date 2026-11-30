@@ -17,6 +17,7 @@ import { UserAvatar } from "@/components/molecules/user_avatar/UserAvatar";
 import Navbar from "@/components/organisms/navbar/Navbar";
 import { ResponsivePageLayout } from "@/components/organisms/responsive_page_layout/ResponsivePageLayout";
 import { Button } from "@/components/ui/button";
+import { useTeam } from "@/hooks/useTeamRole";
 
 export const RetroSummaryView = () => {
   const { retroId } = useParams<{ retroId: string }>();
@@ -24,6 +25,7 @@ export const RetroSummaryView = () => {
   const [tasks, setTasks] = useState<TaskResponse[]>([]);
   const [users, setUsers] = useState<UserResponse[]>([]);
   const [retro, setRetro] = useState<RetroResponse | null>(null);
+  const team = useTeam(retro?.team_id ?? "");
 
   const userWithTasks = useMemo(
     () =>
@@ -66,27 +68,57 @@ export const RetroSummaryView = () => {
 
       <ResponsivePageLayout>
         <PageCard className="max-w-6xl">
-          <PageCardHeader data-testid="summary-header">
-            Retro {dayjs(retro?.date).format("DD.MM.YYYY")}
+          <PageCardHeader className={"flex flex-wrap items-baseline gap-x-3"}>
+            <span data-testid="summary-header">
+              Retro {dayjs(retro?.date).format("DD.MM.YYYY")}
+            </span>
+            {team && (
+              <span className={"text-base font-normal opacity-85"}>
+                {team.name}
+              </span>
+            )}
           </PageCardHeader>
 
           <PageCardContent className={"grow justify-between"}>
-            <dl
+            <section
               data-testid="summary-stats"
+              aria-label={"Podsumowanie w liczbach"}
               className={
-                "m-0 mb-4 grid w-full grid-cols-1 gap-3 sm:grid-cols-3"
+                "mx-auto mb-6 w-full max-w-md rounded-sm border-y-4 border-dotted border-walnut bg-note px-5 py-4 font-mono text-sm shadow-md"
               }
             >
-              <SummaryStat label={"Action pointy"} value={tasks.length} />
-              <SummaryStat
-                label={"Osoby z zadaniami"}
-                value={`${userWithTasks.length}/${users.length}`}
-              />
-              <SummaryStat
-                label={"Bez właściciela"}
-                value={unassignedTasks.length}
-              />
-            </dl>
+              <p
+                className={"m-0 text-center text-xs uppercase tracking-widest"}
+              >
+                Paragon z retro
+              </p>
+              <p
+                className={"m-0 mb-3 text-center text-xs text-muted-foreground"}
+              >
+                {dayjs(retro?.date).format("DD.MM.YYYY HH:mm")}
+              </p>
+              <dl className={"m-0 border-y-2 border-dashed border-border py-2"}>
+                <ReceiptRow label={"Karty"} value={retro?.stats?.cards} />
+                <ReceiptRow label={"Tematy"} value={retro?.stats?.topics} />
+                <ReceiptRow label={"Głosy"} value={retro?.stats?.votes} />
+                <ReceiptRow label={"Piszący"} value={retro?.stats?.authors} />
+              </dl>
+              <dl className={"m-0 pt-2"}>
+                <ReceiptRow
+                  label={"Action pointy"}
+                  value={tasks.length}
+                  strong
+                />
+                <ReceiptRow
+                  label={"Osoby z zadaniami"}
+                  value={`${userWithTasks.length}/${users.length}`}
+                />
+                <ReceiptRow
+                  label={"Bez właściciela"}
+                  value={unassignedTasks.length}
+                />
+              </dl>
+            </section>
 
             {userWithTasks.map((user) => {
               const userTasks = tasks.filter(
@@ -193,21 +225,23 @@ export const RetroSummaryView = () => {
   );
 };
 
-const SummaryStat = ({
+const ReceiptRow = ({
   label,
   value,
+  strong = false,
 }: {
   label: string;
-  value: number | string;
+  value: number | string | undefined;
+  strong?: boolean;
 }) => (
   <div
     className={
-      "flex flex-col gap-1 rounded-xl bg-display p-3 text-display-foreground shadow-[inset_0_2px_6px_rgba(0,0,0,0.6)]"
+      strong
+        ? "flex justify-between py-0.5 text-base font-semibold"
+        : "flex justify-between py-0.5"
     }
   >
-    <dt className={"text-xs uppercase tracking-wide text-[#cdb898]"}>
-      {label}
-    </dt>
-    <dd className={"m-0 font-mono text-2xl font-semibold"}>{value}</dd>
+    <dt>{label}</dt>
+    <dd className={"m-0"}>{value ?? "–"}</dd>
   </div>
 );

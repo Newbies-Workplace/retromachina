@@ -71,8 +71,6 @@ export function ToolboxNavigation({
               render={
                 <Button
                   className="h-full min-w-0 shrink grow p-0"
-                  variant="secondary"
-                  size="sm"
                   aria-label="Poprzedni etap"
                   data-testid="prev-stage"
                   disabled
@@ -109,8 +107,6 @@ export function ToolboxNavigation({
             render={
               <Button
                 className="h-full min-w-0 shrink grow p-0"
-                variant="secondary"
-                size="sm"
                 aria-label="Poprzedni etap"
                 data-testid="prev-stage"
                 disabled={prevDisabled}

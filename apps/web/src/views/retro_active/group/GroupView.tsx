@@ -6,6 +6,7 @@ import {
   CardContent,
 } from "@/components/molecules/card/Card";
 import { Column } from "@/components/molecules/column/Column";
+import { ColumnTabs } from "@/components/molecules/column_tabs/ColumnTabs";
 import { CardGroup } from "@/components/molecules/dragndrop/CardGroup";
 import { ColumnCards } from "@/components/molecules/dragndrop/ColumnCards";
 import { DraggableCard } from "@/components/molecules/dragndrop/DraggableCard";
@@ -41,11 +42,9 @@ export const GroupView: React.FC = () => {
         Przeciągnij kartę na inną, żeby połączyć je w jeden temat. Upuść ją obok
         grupy, żeby ją wyjąć. Z wciśniętym Shift grupa się rozsuwa.
       </p>
-      <div
-        className={cn(
-          "grid min-h-0 flex-1 grid-flow-col [grid-auto-columns:minmax(300px,1fr)]",
-          slotMachineVisible && "pb-28",
-        )}
+      <ColumnTabs
+        columns={columns}
+        className={cn(slotMachineVisible && "pb-28")}
       >
         {columns.map((column) => {
           const columnCards = cards.filter((c) => c.columnId === column.id);
@@ -150,7 +149,7 @@ export const GroupView: React.FC = () => {
             </Column>
           );
         })}
-      </div>
+      </ColumnTabs>
     </div>
   );
 };

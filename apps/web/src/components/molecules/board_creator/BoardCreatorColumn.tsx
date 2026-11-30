@@ -82,16 +82,18 @@ export const BoardCreatorColumnDisplay = ({
                 desc: desc,
               });
             }}
-            placeholder="Nazwa Kolumny"
+            placeholder="Nazwa kolumny"
+            aria-label="Nazwa kolumny"
           />
 
           <Button
             data-testid={"remove-column"}
+            aria-label={"Usuń kolumnę"}
             size={"icon"}
             variant={"destructive"}
             onClick={onDelete}
           >
-            <TrashIcon className={"size-4"} />
+            <TrashIcon aria-hidden="true" className={"size-4"} />
           </Button>
         </div>
 

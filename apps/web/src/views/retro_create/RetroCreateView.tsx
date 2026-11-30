@@ -155,11 +155,21 @@ export const RetroCreateView: React.FC = () => {
       .then((retro) => {
         const retroUrl = `${window.location.origin}/retro/${retro.data.id}`;
 
-        navigator.clipboard?.writeText(retroUrl).catch(console.log);
-
-        toast.success("Link został skopiowany do schowka", {
-          duration: 3000,
-        });
+        navigator.clipboard
+          ?.writeText(retroUrl)
+          .then(() => {
+            toast.success("Retro gotowe. Link do pokoju jest w schowku.", {
+              duration: 4000,
+            });
+          })
+          .catch(() => {
+            toast.success(
+              "Retro gotowe. Wyślij zespołowi link z paska adresu.",
+              {
+                duration: 4000,
+              },
+            );
+          });
 
         navigate(`/retro/${retro.data.id}`);
       })
@@ -195,7 +205,7 @@ export const RetroCreateView: React.FC = () => {
     return (
       <>
         <Navbar />
-        loading
+        Ładowanie…
       </>
     );
   }

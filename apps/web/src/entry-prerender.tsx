@@ -11,11 +11,7 @@ import { HeroView } from "@/views/hero/HeroView";
  */
 const PAGES: Record<string, () => React.ReactNode> = {
   "/": () => <HeroView />,
-  "/privacy": () => (
-    <div className={"scrollbar"}>
-      <PrivacyPolicyView />
-    </div>
-  ),
+  "/privacy": () => <PrivacyPolicyView />,
 };
 
 export const prerenderedPaths = Object.keys(PAGES);

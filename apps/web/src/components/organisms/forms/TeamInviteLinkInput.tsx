@@ -55,7 +55,7 @@ export const TeamInviteLinkInput: React.FC<TeamInviteLinkInputProps> = ({
 
   return (
     <div>
-      <h1>Link do zaproszenia</h1>
+      <h2 className={"mb-1.5 font-semibold"}>Link do zaproszenia</h2>
 
       <div className={"flex flex-row gap-2 items-center"}>
         <Input

@@ -6,6 +6,7 @@ import {
 } from "@/components/molecules/card/Card";
 import CardVotesCounter from "@/components/molecules/card/CardVotesCounter";
 import { Column } from "@/components/molecules/column/Column";
+import { ColumnTabs } from "@/components/molecules/column_tabs/ColumnTabs";
 import { CardGroup } from "@/components/molecules/dragndrop/CardGroup";
 import { useRetro } from "@/context/retro/RetroContext.hook";
 import { useUser } from "@/context/user/UserContext.hook";
@@ -49,11 +50,7 @@ export const VoteView = () => {
           Na jeden temat możesz oddać kilka głosów.
         </span>
       </div>
-      <div
-        className={
-          "grid min-h-0 flex-1 grid-flow-col [grid-auto-columns:minmax(300px,1fr)]"
-        }
-      >
+      <ColumnTabs columns={columns}>
         {columns?.map((column) => {
           const columnCards = cards.filter((c) => c.columnId === column.id);
 
@@ -130,7 +127,7 @@ export const VoteView = () => {
             </Column>
           );
         })}
-      </div>
+      </ColumnTabs>
     </div>
   );
 };

@@ -52,7 +52,7 @@ export const TeamBoardView: React.FC = () => {
     return (
       <div>
         <Navbar />
-        loading
+        Ładowanie…
       </div>
     );
   }
@@ -98,15 +98,16 @@ export const TeamBoardView: React.FC = () => {
         topContent={
           <>
             <div className={"flex flex-row items-center gap-4"}>
-              <div
+              <label
+                htmlFor="only-mine-switch"
                 className={
-                  "flex flex-row items-center gap-2 bg-card h-11 -mt-2 p-2 rounded-b-lg"
+                  "flex h-9 cursor-pointer flex-row items-center gap-2 rounded-full border border-border bg-card px-3 text-card-foreground"
                 }
               >
-                <span className={"text-sm"}>Tylko moje</span>
+                <span className={"text-sm"}>Tylko moje zadania</span>
 
                 <Switch
-                  aria-label={"Tylko moje"}
+                  id="only-mine-switch"
                   data-testid="only-mine-switch"
                   checked={filters.showOnlyMyTasks}
                   onCheckedChange={() => {
@@ -116,7 +117,7 @@ export const TeamBoardView: React.FC = () => {
                     });
                   }}
                 />
-              </div>
+              </label>
 
               {isOwner && (
                 <Button
@@ -163,8 +164,8 @@ export const TeamBoardView: React.FC = () => {
           "grid grid-flow-col [grid-auto-columns:minmax(300px,1fr)] h-full scrollbar"
         }
       >
-        {board.columns
-          ?.sort((a, b) => a.order - b.order)
+        {[...(board.columns ?? [])]
+          .sort((a, b) => a.order - b.order)
           .map((column, columnIndex) => (
             <Column
               key={column.id}
@@ -303,6 +304,9 @@ export const TeamBoardView: React.FC = () => {
                             <Button
                               size={"icon"}
                               variant={"destructive"}
+                              className={
+                                "transition-opacity [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover/card:opacity-100 [@media(hover:hover)]:group-focus-within/card:opacity-100"
+                              }
                               aria-label={"Usuń zadanie"}
                               data-testid="card-delete"
                               onClick={() => deleteTask(task.id)}

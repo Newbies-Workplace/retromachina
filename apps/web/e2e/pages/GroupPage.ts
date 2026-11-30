@@ -52,7 +52,9 @@ export class GroupPage extends RetroActivePage {
       if (box) bottom = Math.max(bottom, box.y + box.height);
     }
     const x = zone.x + zone.width / 2;
-    const y = bottom + 60;
+    // Stay above the retro toolbar fixed to the bottom of the viewport.
+    const toolbarTop = (this.page.viewportSize()?.height ?? 720) - 100;
+    const y = Math.min(bottom + 60, toolbarTop);
     const fromX = from.x + from.width / 2;
     // Grab near the top edge: child cards of a group overlap the parent below
     const fromY = from.y + 10;

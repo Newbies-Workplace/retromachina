@@ -1,0 +1,13 @@
+# Gitignorowane pliki kopiowane do nowych worktree Claude Code (.claude/worktrees/).
+# Składnia jak .gitignore; kopiowane są tylko pliki pasujące I zignorowane przez git.
+
+# Zmienne środowiskowe (root)
+.env
+.env.local
+.env.*.local
+
+# Ewentualne .env w paczkach monorepo
+apps/*/.env
+apps/*/.env.local
+packages/*/.env
+packages/*/.env.local

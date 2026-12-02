@@ -227,7 +227,12 @@ const ActionPointsSection: React.FC = () => {
   }, [value]);
 
   return (
-    <Sidebar side={"right"} variant="floating" collapsible={"none"}>
+    <Sidebar
+      side={"right"}
+      variant="floating"
+      collapsible={"none"}
+      className={"min-w-(--sidebar-width)"}
+    >
       <SidebarHeader>
         <span className={"text-xl"}>Action pointy</span>
       </SidebarHeader>

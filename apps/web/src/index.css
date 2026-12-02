@@ -20,6 +20,7 @@
     --popover-foreground: #2a1d14;
     --primary: #2a7d6c;
     --primary-foreground: #ffffff;
+    --link: #2a7d6c;
     --secondary: #8a5a3b;
     --secondary-foreground: #fbf3e2;
     --muted: #ebe2cd;
@@ -75,8 +76,10 @@
     --note-foreground: #f3e9d4;
     --popover: #2f251d;
     --popover-foreground: #f3e9d4;
-    --primary: #7cc4b0;
-    --primary-foreground: #15231f;
+    /* Same white text on primary as in the day theme (4.8:1). */
+    --primary: #28806e;
+    --primary-foreground: #ffffff;
+    --link: #7cc4b0;
     --secondary: #3b2a1f;
     --secondary-foreground: #f3e9d4;
     --muted: #2f251d;
@@ -120,6 +123,7 @@
     --color-popover-foreground: var(--popover-foreground);
     --color-primary: var(--primary);
     --color-primary-foreground: var(--primary-foreground);
+    --color-link: var(--link);
     --color-secondary: var(--secondary);
     --color-secondary-foreground: var(--secondary-foreground);
     --color-muted: var(--muted);

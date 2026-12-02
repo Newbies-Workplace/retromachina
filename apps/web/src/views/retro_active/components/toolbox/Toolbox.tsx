@@ -122,8 +122,8 @@ export const Toolbox: React.FC = () => {
 
   const { isAdmin } = useTeamRole(teamId ?? "");
   const { addReflectionCard, fetchReflectionCards } = useReflectionCardStore();
-  const hasReflectionCards = useReflectionCardStore(
-    (state) => state.reflectionCards.length > 0,
+  const reflectionCardsCount = useReflectionCardStore(
+    (state) => state.reflectionCards.length,
   );
 
   const { user } = useUser();
@@ -248,7 +248,7 @@ export const Toolbox: React.FC = () => {
       onOpenWarmupLink={onOpenWarmupLink}
       shelfButtonRef={reflectionCardsShelfButtonRef}
       onOpenShelf={() => setIsReflectionCardsShelfOpen(true)}
-      hasReflectionCards={hasReflectionCards}
+      reflectionCardsCount={reflectionCardsCount}
       maxVotes={maxVotes}
       setMaxVotesAmount={setMaxVotesAmount}
     />

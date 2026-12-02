@@ -512,9 +512,7 @@ export const FinalCta = () => (
   <div className="hm-final">
     <div className="hm-wrap">
       <div className="hm-final-box">
-        <p className="hm-kicker" style={{ color: "var(--hm-mustard)" }}>
-          Gotowi?
-        </p>
+        <p className="hm-kicker">Gotowi?</p>
         <h2>Następne retro może być tym najlepszym</h2>
         <p>
           Załóż zespół w minutę i wyślij link zaproszenia. Grę na rozgrzewkę

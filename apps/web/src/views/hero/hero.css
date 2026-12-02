@@ -7,9 +7,9 @@
   --hm-walnut-deep: #6f4529;
   --hm-ink: #2a1d14;
   --hm-ink-soft: #5a4636;
-  --hm-teal: #2f8a78;
+  --hm-teal: #2a7d6c;
   --hm-teal-deep: #246c5e;
-  --hm-tangerine: #d45a2e;
+  --hm-tangerine: #b84a22;
   --hm-mustard: #e2a73a;
   --hm-line: #ddd0b6;
   --hm-night-bg: #1b1511;
@@ -162,6 +162,7 @@
 .hero .hm-final-box::before { content: ""; position: absolute; inset: 12px; border: 2px dashed rgba(244, 238, 220, .45); border-radius: 16px; pointer-events: none; }
 .hero .hm-final-box h2 { color: #fffdf6; }
 .hero .hm-final-box p { margin: 14px auto 0; max-width: 34em; color: #f4e6cf; }
+.hero .hm-final-box .hm-kicker { color: #f7e6bd; }
 .hero .hm-final-box .hm-ctas { justify-content: center; }
 .hero .hm-final-box .hm-btn--ghost { border-color: rgba(255, 253, 246, .75); color: #fffdf6; }
 

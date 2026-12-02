@@ -96,7 +96,7 @@ export const ReflectionShelf: Story = {
       onOpenWarmupLink={() => {}}
       shelfButtonRef={{ current: null }}
       onOpenShelf={() => {}}
-      hasReflectionCards
+      reflectionCardsCount={2}
       maxVotes={3}
       setMaxVotesAmount={() => {}}
     />

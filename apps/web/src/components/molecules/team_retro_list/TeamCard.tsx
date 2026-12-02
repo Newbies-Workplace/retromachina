@@ -117,7 +117,12 @@ export const TeamCard: React.FC<TeamRetroListProps> = ({
           )}
         </div>
 
-        <div className={"flex flex-wrap justify-end gap-2"}>
+        {/* One even row on phones instead of wrapping into an orphaned icon. */}
+        <div
+          className={
+            "grid auto-cols-fr grid-flow-col gap-2 sm:flex sm:flex-wrap sm:justify-end [&>button]:max-sm:h-auto [&>button]:max-sm:flex-col [&>button]:max-sm:gap-1 [&>button]:max-sm:rounded-lg [&>button]:max-sm:py-2 [&>button]:max-sm:text-xs [&>button>svg]:max-sm:order-first"
+          }
+        >
           {role !== "USER" && (
             <Button
               data-testid="edit-team"
@@ -156,9 +161,13 @@ export const TeamCard: React.FC<TeamRetroListProps> = ({
                     data-testid="open-slot-machine"
                     variant="outline"
                     size="icon"
+                    className="max-sm:w-auto"
                   >
                     <span className="sr-only">Wylosuj osobę</span>
                     <SlotMachineIcon className={"size-4"} />
+                    <span aria-hidden className="sm:hidden">
+                      Losuj
+                    </span>
                   </Button>
                 }
               />

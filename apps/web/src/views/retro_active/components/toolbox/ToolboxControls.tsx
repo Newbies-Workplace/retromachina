@@ -2,6 +2,7 @@ import {
   ArrowLeftIcon,
   ArrowRightIcon,
   CheckIcon,
+  InboxIcon,
   ThumbsUpIcon,
 } from "lucide-react";
 import type { Ref } from "react";
@@ -248,7 +249,7 @@ interface SecondaryActionProps
   onOpenWarmupLink: () => void;
   shelfButtonRef: Ref<HTMLButtonElement>;
   onOpenShelf: () => void;
-  hasReflectionCards: boolean;
+  reflectionCardsCount: number;
 }
 export function ToolboxSecondaryAction({
   isWarmup,
@@ -258,7 +259,7 @@ export function ToolboxSecondaryAction({
   onOpenWarmupLink,
   shelfButtonRef,
   onOpenShelf,
-  hasReflectionCards,
+  reflectionCardsCount,
   maxVotes,
   setMaxVotesAmount,
 }: SecondaryActionProps) {
@@ -273,17 +274,34 @@ export function ToolboxSecondaryAction({
     );
   } else if (roomState === "reflection") {
     return (
-      <Button
-        ref={shelfButtonRef}
-        className="relative flex size-full flex-col items-center justify-center gap-4 border-2 border-accent border-dashed bg-note px-1 text-xs text-foreground sm:text-sm"
-        aria-label="Otwórz wrzutki"
-        onClick={onOpenShelf}
-      >
-        Wrzutki
-        {hasReflectionCards && (
-          <div className="absolute bottom-1 left-4 right-4 h-2 animate-pulse rounded-full bg-destructive" />
-        )}
-      </Button>
+      <Tooltip>
+        <TooltipTrigger
+          render={
+            <Button
+              ref={shelfButtonRef}
+              className="relative flex size-full flex-col items-center justify-center gap-1 border-2 border-accent border-dashed bg-note px-1 text-xs text-foreground hover:bg-accent/30 sm:text-sm"
+              aria-label={
+                reflectionCardsCount > 0
+                  ? `Otwórz wrzutki (${reflectionCardsCount})`
+                  : "Otwórz wrzutki"
+              }
+              data-testid="open-shelf"
+              onClick={onOpenShelf}
+            />
+          }
+        >
+          <InboxIcon className="size-5" />
+          Wrzutki
+          {reflectionCardsCount > 0 && (
+            <span className="absolute -top-2 -right-2 grid min-w-5 place-items-center rounded-full bg-destructive px-1 font-mono text-destructive-foreground text-xs leading-5">
+              {reflectionCardsCount}
+            </span>
+          )}
+        </TooltipTrigger>
+        <TooltipContent>
+          Twoje karty odłożone na później. Przeciągnij je na tablicę.
+        </TooltipContent>
+      </Tooltip>
     );
   } else if (roomState === "vote" && isAdmin) {
     return (

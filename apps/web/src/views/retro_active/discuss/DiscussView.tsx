@@ -78,10 +78,10 @@ const InAMomentSection: React.FC<{ groups: Group[] }> = ({ groups }) => {
 
       <SidebarContent>
         <SidebarGroup className={"flex flex-col gap-2"}>
-          {groups
+          {[...groups]
             .sort((a, b) => b.votes.length - a.votes.length)
-            .filter((_, groupIndex) => {
-              const discussIndex = groups.findIndex(
+            .filter((_, groupIndex, sorted) => {
+              const discussIndex = sorted.findIndex(
                 (g) => g.parentCardId === discussionCardId,
               );
               return discussIndex < groupIndex;

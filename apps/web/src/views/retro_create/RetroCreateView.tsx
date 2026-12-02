@@ -80,9 +80,24 @@ export const RetroCreateView: React.FC = () => {
   const [warmups, setWarmups] = useState<WarmupLinkResponse[]>([]);
   const [warmupChoice, setWarmupChoice] = useState("random");
 
+  // Inline rather than calling randomizeTemplate: that function is declared
+  // after the early return below, so it does not exist yet when the user has
+  // no access to the team and this effect still runs.
   useEffect(() => {
-    randomizeTemplate();
-  }, []);
+    if (!hasTeamAccess) return;
+    getRandomTemplate(null)
+      .then((template) => {
+        setTemplateId(template.id);
+        setColumns(
+          template.columns.map((col) => ({
+            id: uuidv4(),
+            name: col.name,
+            desc: col.desc,
+          })),
+        );
+      })
+      .catch(console.log);
+  }, [hasTeamAccess]);
 
   useEffect(() => {
     if (!hasTeamAccess) return;

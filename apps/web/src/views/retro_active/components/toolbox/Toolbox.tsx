@@ -334,7 +334,7 @@ export const Toolbox: React.FC = () => {
       <TooltipProvider delay={700}>
         <div
           data-testid="retro-toolbar"
-          className="relative mx-auto grid w-full max-w-3xl grid-cols-7 gap-2 rounded-t-2xl border-2 border-b-0 border-walnut-deep bg-walnut p-2 shadow-lg pointer-events-auto"
+          className="relative mx-auto grid w-full max-w-3xl grid-cols-7 gap-2 max-sm:grid-cols-[repeat(5,minmax(0,1fr))_5.5rem_minmax(0,1fr)] max-sm:gap-1.5 rounded-t-2xl border-2 border-b-0 border-walnut-deep bg-walnut p-2 shadow-lg pointer-events-auto"
         >
           {roomState && (
             <StageHelp

@@ -13,7 +13,6 @@ import { Button } from "@/components/ui/button";
 import {
   Sidebar,
   SidebarContent,
-  SidebarFooter,
   SidebarGroup,
   SidebarHeader,
   SidebarProvider,
@@ -37,12 +36,24 @@ export const DiscussView = () => {
     return groups.find((g) => g.parentCardId === discussionCardId);
   }, [discussionCardId, groups]);
 
+  const topicNumber = useMemo(() => {
+    const ordered = [...groups].sort((a, b) => b.votes.length - a.votes.length);
+    return ordered.findIndex((g) => g.parentCardId === discussionCardId) + 1;
+  }, [discussionCardId, groups]);
+
   return (
-    <SidebarProvider className={"h-full"}>
+    <SidebarProvider
+      className={"h-full"}
+      style={{ "--sidebar-width": "20rem" } as React.CSSProperties}
+    >
       <InAMomentSection groups={groups} />
 
       {discussedGroup && (
-        <CurrentlyDiscussedGroupSection group={discussedGroup} />
+        <CurrentlyDiscussedGroupSection
+          group={discussedGroup}
+          topicNumber={topicNumber}
+          topicCount={groups.length}
+        />
       )}
 
       <ActionPointsSection />
@@ -61,16 +72,16 @@ const InAMomentSection: React.FC<{ groups: Group[] }> = ({ groups }) => {
     >
       <SidebarHeader>
         <span className={"text-xl overflow-hidden line-clamp-1"}>
-          Już za chwilę...
+          Następne tematy
         </span>
       </SidebarHeader>
 
       <SidebarContent>
         <SidebarGroup className={"flex flex-col gap-2"}>
-          {groups
+          {[...groups]
             .sort((a, b) => b.votes.length - a.votes.length)
-            .filter((_, groupIndex) => {
-              const discussIndex = groups.findIndex(
+            .filter((_, groupIndex, sorted) => {
+              const discussIndex = sorted.findIndex(
                 (g) => g.parentCardId === discussionCardId,
               );
               return discussIndex < groupIndex;
@@ -78,7 +89,6 @@ const InAMomentSection: React.FC<{ groups: Group[] }> = ({ groups }) => {
             .map((group) => {
               return (
                 <CardGroup
-                  className={cn(group.votes.length === 0 && "opacity-40")}
                   columnId={"next"}
                   key={`${group.parentCardId}-in-a-moment`}
                   parentCardId={group.parentCardId}
@@ -123,9 +133,11 @@ const InAMomentSection: React.FC<{ groups: Group[] }> = ({ groups }) => {
   );
 };
 
-const CurrentlyDiscussedGroupSection: React.FC<{ group: Group }> = ({
-  group,
-}) => {
+const CurrentlyDiscussedGroupSection: React.FC<{
+  group: Group;
+  topicNumber: number;
+  topicCount: number;
+}> = ({ group, topicNumber, topicCount }) => {
   const { teamUsers } = useRetro();
   const { user } = useUser();
 
@@ -136,16 +148,33 @@ const CurrentlyDiscussedGroupSection: React.FC<{ group: Group }> = ({
   }, [group, user?.id]);
 
   return (
-    <div className={"pt-4 mx-4 gap-4 flex flex-col grow scrollbar pb-25"}>
-      <div className={"flex flex-row gap-2"}>
+    <div
+      className={
+        "pt-4 mx-4 gap-4 flex flex-col grow scrollbar pb-25 sm:justify-center"
+      }
+    >
+      <div
+        className={"mx-auto flex w-full max-w-3xl flex-row items-center gap-2"}
+      >
         <SidebarTrigger variant={"default"} />
-        <span>Aktualnie omawiany temat:</span>
+        <span
+          className={
+            "text-sm font-semibold uppercase tracking-wide text-muted-foreground"
+          }
+        >
+          Teraz omawiamy
+        </span>
+        <span
+          className={"ml-auto font-mono text-sm text-muted-foreground"}
+          data-testid="topic-number"
+        >
+          Temat {topicNumber}/{topicCount}
+        </span>
       </div>
 
       <div
         className={cn(
-          "flex flex-col bg-card p-2.5 border rounded-2xl wrap-break-word whitespace-pre-line",
-          group.votes.length === 0 && "opacity-40",
+          "mx-auto flex w-full max-w-3xl flex-col gap-1 bg-note p-4 sm:p-8 border-2 border-accent rounded-2xl shadow-md text-lg sm:text-2xl wrap-break-word whitespace-pre-line",
         )}
       >
         {group.cards.map((card) => {
@@ -164,7 +193,11 @@ const CurrentlyDiscussedGroupSection: React.FC<{ group: Group }> = ({
           );
         })}
 
-        <span className={"flex justify-end items-end mt-auto text-sm"}>
+        <span
+          className={
+            "mt-auto flex items-end justify-end font-mono text-sm font-semibold text-muted-foreground"
+          }
+        >
           {group.votes.length}{" "}
           {pluralText(group.votes.length, {
             one: "głos",
@@ -174,7 +207,7 @@ const CurrentlyDiscussedGroupSection: React.FC<{ group: Group }> = ({
         </span>
       </div>
 
-      <div className={"flex gap-4 justify-end"}>
+      <div className={"mx-auto flex w-full max-w-3xl gap-4 justify-end"}>
         {hasCurrentUserVotedOnDiscussedGroup && (
           <Badge>zagłosowałeś/aś na ten temat</Badge>
         )}
@@ -233,11 +266,37 @@ const ActionPointsSection: React.FC = () => {
       collapsible={"none"}
       className={"min-w-(--sidebar-width)"}
     >
-      <SidebarHeader>
+      <SidebarHeader className={"gap-2"}>
         <span className={"text-xl"}>Action pointy</span>
+        <div className={"flex min-h-6 gap-1 px-1"} aria-live="polite">
+          {usersWritingTasks.slice(0, 8).map((user) => (
+            <UserAvatar
+              key={user.id}
+              size={"sm"}
+              className={"animate-bounce"}
+              avatarUrl={user.avatar_link}
+              name={user.nick}
+            />
+          ))}
+        </div>
+
+        <Textarea
+          value={value}
+          className={"resize-none min-h-20"}
+          onChange={(event) => setValue(event.target.value)}
+          placeholder={"Nowy action point..."}
+          aria-label={"Nowy action point, Enter zapisuje"}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" && !e.shiftKey && !!user) {
+              e.preventDefault();
+              createTask(value, user.id);
+              setValue("");
+            }
+          }}
+        />
       </SidebarHeader>
 
-      <SidebarContent>
+      <SidebarContent className={"pb-25"}>
         <SidebarGroup className={"flex flex-col gap-2"}>
           {tasks
             ?.filter(
@@ -297,34 +356,6 @@ const ActionPointsSection: React.FC = () => {
             })}
         </SidebarGroup>
       </SidebarContent>
-
-      <SidebarFooter className={"relative pb-25"}>
-        <div className={"absolute top-2 flex gap-1 w-full px-1 h-0 -mt-6"}>
-          {usersWritingTasks.slice(0, 8).map((user) => (
-            <UserAvatar
-              key={user.id}
-              size={"sm"}
-              className={"animate-bounce"}
-              avatarUrl={user.avatar_link}
-              name={user.nick}
-            />
-          ))}
-        </div>
-
-        <Textarea
-          value={value}
-          className={"resize-none min-h-20"}
-          onChange={(event) => setValue(event.target.value)}
-          placeholder={"Nowy action point..."}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" && !e.shiftKey && !!user) {
-              e.preventDefault();
-              createTask(value, user.id);
-              setValue("");
-            }
-          }}
-        />
-      </SidebarFooter>
     </Sidebar>
   );
 };

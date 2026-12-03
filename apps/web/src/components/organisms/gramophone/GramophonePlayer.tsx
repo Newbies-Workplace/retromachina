@@ -53,7 +53,7 @@ export const GramophonePlayer: React.FC<{
         className,
       )}
     >
-      <div className="absolute inset-0 rounded-lg bg-linear-to-br from-gray-500 to-gray-600 opacity-60" />
+      <div className="absolute inset-0 rounded-lg bg-walnut" />
 
       <div className="relative z-10 flex p-4 w-full h-full pr-16">
         <div className="relative w-28 h-28">

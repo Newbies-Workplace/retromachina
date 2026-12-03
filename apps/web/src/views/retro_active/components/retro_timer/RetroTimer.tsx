@@ -155,13 +155,13 @@ const TimerSetModal: React.FC<{
   return (
     <div
       className={
-        "flex flex-col absolute top-12 bg-card rounded-xl p-2 shadow-lg gap-2"
+        "flex flex-col absolute top-12 z-40 rounded-xl border-2 border-accent bg-popover p-2 text-popover-foreground shadow-md gap-2"
       }
       ref={timePopover}
     >
       <div
         className={
-          "flex items-center w-28 h-12 rounded-lg bg-background border-2 text-3xl"
+          "flex items-center w-28 h-12 rounded-lg bg-display font-mono text-display-foreground text-3xl"
         }
       >
         <div className={"flex w-11 text-3xl items-center"}>
@@ -179,7 +179,7 @@ const TimerSetModal: React.FC<{
             data-testid="timer-minutes"
             maxLength={2}
             className={
-              "flex w-11 h-full rounded-lg focus:outline-none text-end"
+              "flex w-11 h-full rounded-lg bg-transparent focus:outline-none text-end"
             }
             value={minutes.toString()}
             placeholder={"0"}
@@ -212,7 +212,9 @@ const TimerSetModal: React.FC<{
             aria-label="Sekundy"
             data-testid="timer-seconds"
             maxLength={2}
-            className={"flex w-9 h-full rounded-lg focus:outline-none text-end"}
+            className={
+              "flex w-9 h-full rounded-lg bg-transparent focus:outline-none text-end"
+            }
             value={seconds.toString()}
             placeholder={"00"}
             onChange={(e) => onChange(e, "sec")}

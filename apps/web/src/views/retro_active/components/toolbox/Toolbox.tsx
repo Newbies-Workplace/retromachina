@@ -19,6 +19,7 @@ import { useTeamRole } from "@/hooks/useTeamRole";
 import { groupCards } from "@/lib/groupCards";
 import { pluralText } from "@/lib/pluralText";
 import { useReflectionCardStore } from "@/store/useReflectionCardStore";
+import { StageHelp } from "@/views/retro_active/components/stage_dial/StageHelp";
 import { ReflectionCardsShelf } from "@/views/retro_active/components/toolbox/ReflectionCardsShelf";
 import { ToolboxSlotMachine } from "@/views/retro_active/components/toolbox/ToolboxSlotMachine";
 import { WarmupToolbarActions } from "@/views/retro_active/components/toolbox/WarmupToolbarActions";
@@ -121,8 +122,8 @@ export const Toolbox: React.FC = () => {
 
   const { isAdmin } = useTeamRole(teamId ?? "");
   const { addReflectionCard, fetchReflectionCards } = useReflectionCardStore();
-  const hasReflectionCards = useReflectionCardStore(
-    (state) => state.reflectionCards.length > 0,
+  const reflectionCardsCount = useReflectionCardStore(
+    (state) => state.reflectionCards.length,
   );
 
   const { user } = useUser();
@@ -247,7 +248,7 @@ export const Toolbox: React.FC = () => {
       onOpenWarmupLink={onOpenWarmupLink}
       shelfButtonRef={reflectionCardsShelfButtonRef}
       onOpenShelf={() => setIsReflectionCardsShelfOpen(true)}
-      hasReflectionCards={hasReflectionCards}
+      reflectionCardsCount={reflectionCardsCount}
       maxVotes={maxVotes}
       setMaxVotesAmount={setMaxVotesAmount}
     />
@@ -265,10 +266,9 @@ export const Toolbox: React.FC = () => {
     toolbarSlots[TOOLBAR_SLOT.summary] = (
       <div
         data-testid="votes-left"
-        className="flex size-full items-center justify-center rounded bg-background text-center wrap-break-word"
+        className="flex size-full flex-col items-center justify-center rounded-lg bg-display text-center font-mono text-xs text-display-foreground shadow-[inset_0_2px_6px_rgba(0,0,0,0.6)] wrap-break-word"
       >
-        {`${userVotes}/${maxVotes}`}
-        <br />
+        <span className="text-base font-semibold">{`${userVotes}/${maxVotes}`}</span>
         {pluralText(maxVotes, {
           one: "głos",
           few: "głosy",
@@ -287,6 +287,7 @@ export const Toolbox: React.FC = () => {
       completeWarmup={completeWarmup}
       nextRoomState={nextRoomState}
       prevRoomState={prevRoomState}
+      roomState={roomState}
       nextDisabled={nextDisabled}
       prevDisabled={prevDisabled}
     />
@@ -333,8 +334,16 @@ export const Toolbox: React.FC = () => {
       <TooltipProvider delay={700}>
         <div
           data-testid="retro-toolbar"
-          className="relative mx-auto grid w-full max-w-3xl grid-cols-7 gap-2 rounded-t-2xl border border-b-0 border-border bg-card p-2 shadow-lg pointer-events-auto"
+          className="relative mx-auto grid w-full max-w-3xl grid-cols-7 gap-2 max-sm:grid-cols-[repeat(5,minmax(0,1fr))_5.5rem_minmax(0,1fr)] max-sm:gap-1.5 rounded-t-2xl border-2 border-b-0 border-walnut-deep bg-walnut p-2 shadow-lg pointer-events-auto"
         >
+          {roomState && (
+            <StageHelp
+              roomState={roomState}
+              className={
+                "absolute bottom-full left-2 mb-2 min-[1120px]:right-full min-[1120px]:bottom-3 min-[1120px]:left-auto min-[1120px]:mr-3 min-[1120px]:mb-0"
+              }
+            />
+          )}
           {toolbarSlotKeys.map((slotKey, index) => {
             if (isWarmupDrawAction && index === TOOLBAR_SLOT.roomAction) {
               return null;

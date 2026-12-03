@@ -37,7 +37,7 @@ export const PokerToolbarCard: React.FC<PokerToolbarCardProps> = ({
       {voteCount > 0 && (
         <Badge
           variant="secondary"
-          className="pointer-events-none absolute bottom-1 left-1 min-w-5 px-1 py-0 text-[10px] leading-4"
+          className="pointer-events-none absolute -top-2 -right-2 min-w-6 border-2 border-background px-1.5 py-0 font-mono text-xs leading-5"
           aria-hidden="true"
           data-testid={`poker-card-${card}-vote-count`}
         >

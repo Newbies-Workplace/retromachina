@@ -40,19 +40,26 @@ export const PokerTable: React.FC<PokerTableProps> = ({
           className="absolute inset-0 opacity-80 bg-card"
           aria-hidden="true"
         />
-        <div className="relative flex items-center gap-3">
-          <Button className="pointer-events-auto" onClick={onRevealCards}>
-            Odkryj karty
-          </Button>
-          <Button
-            className="pointer-events-auto"
-            variant="destructive"
-            size="icon"
-            onClick={onClearTable}
-          >
-            <XIcon />
-            <span className="sr-only">Wyczyść stół</span>
-          </Button>
+        <div className="relative flex flex-col items-center gap-3">
+          {cardsRevealed && <PokerResult users={users} />}
+          <div className="flex items-center gap-3">
+            <Button
+              className="pointer-events-auto h-11 px-5 text-base"
+              size="lg"
+              onClick={onRevealCards}
+            >
+              Odkryj karty
+            </Button>
+            <Button
+              className="pointer-events-auto size-11 rounded-full"
+              variant="destructive"
+              size="icon-lg"
+              onClick={onClearTable}
+            >
+              <XIcon />
+              <span className="sr-only">Wyczyść stół</span>
+            </Button>
+          </div>
         </div>
       </div>
 
@@ -88,6 +95,67 @@ export const PokerTable: React.FC<PokerTableProps> = ({
         />
       )}
     </section>
+  );
+};
+
+const summarizeVotes = (cards: string[]) => {
+  if (cards.length === 0) return null;
+
+  const counts = new Map<string, number>();
+  for (const card of cards) counts.set(card, (counts.get(card) ?? 0) + 1);
+  const [topCard, topCount] = [...counts.entries()].sort(
+    (a, b) => b[1] - a[1],
+  )[0];
+  const numbers = cards
+    .map((card) => Number(card.replace(",", ".")))
+    .filter((value) => Number.isFinite(value));
+  const average =
+    numbers.length > 0
+      ? numbers.reduce((sum, value) => sum + value, 0) / numbers.length
+      : null;
+
+  return {
+    agreed: counts.size === 1,
+    topCard,
+    topCount,
+    total: cards.length,
+    average,
+  };
+};
+
+const PokerResult: React.FC<{ users: ActivePokerUser[] }> = ({ users }) => {
+  const summary = summarizeVotes(
+    users.flatMap((user) => (user.revealedCard ? [user.revealedCard] : [])),
+  );
+
+  if (!summary) {
+    return (
+      <p className="text-sm text-muted-foreground" data-testid="poker-result">
+        Nikt nie wybrał karty.
+      </p>
+    );
+  }
+
+  return (
+    <output
+      aria-live="polite"
+      data-testid="poker-result"
+      className="flex flex-col items-center rounded-lg bg-display px-4 py-2 font-mono text-display-foreground"
+    >
+      <span className="text-lg font-semibold">
+        {summary.agreed
+          ? `Zgoda: ${summary.topCard}`
+          : `Najczęściej: ${summary.topCard} (${summary.topCount}/${summary.total})`}
+      </span>
+      {summary.average !== null && !summary.agreed && (
+        <span className="text-sm">
+          Średnia:{" "}
+          {summary.average.toLocaleString("pl-PL", {
+            maximumFractionDigits: 1,
+          })}
+        </span>
+      )}
+    </output>
   );
 };
 

@@ -23,8 +23,10 @@ import { useUser } from "@/context/user/UserContext.hook";
 import { useAudio } from "@/hooks/useAudio";
 import { useTeamData } from "@/hooks/useTeamData";
 import { useTeamRole } from "@/hooks/useTeamRole";
+import { cn } from "@/lib/utils";
 import { uuidv4 } from "@/lib/uuid";
 import { RetroTimer } from "@/views/retro_active/components/retro_timer/RetroTimer";
+import { StageDial } from "@/views/retro_active/components/stage_dial/StageDial";
 import { Toolbox } from "@/views/retro_active/components/toolbox/Toolbox";
 import { DiscussView } from "@/views/retro_active/discuss/DiscussView";
 import { GroupView } from "@/views/retro_active/group/GroupView";
@@ -36,7 +38,7 @@ export const RetroActiveView: React.FC = () => {
   const navigate = useNavigate();
   const { roomState, retroId, activeUsers, teamUsers } = useRetro();
   const { user } = useUser();
-  const { ready, teamId } = useRetro();
+  const { ready, teamId, warmup } = useRetro();
   const { team } = useTeamData(teamId);
   const { playAudio } = useAudio();
   const { isAdmin } = useTeamRole(teamId ?? "");
@@ -124,11 +126,16 @@ export const RetroActiveView: React.FC = () => {
         avatarProps={{
           isReady: ready,
         }}
+        centerContent={
+          roomState ? (
+            <StageDial roomState={roomState} hasWarmup={!!warmup} />
+          ) : undefined
+        }
         topContent={
           <>
-            <div className={"flex flex-row gap-4"}>
+            <div className={"flex flex-row gap-2 sm:gap-4"}>
               {isAdmin && (
-                <NavbarAction>
+                <NavbarAction className={"hidden sm:flex"}>
                   <Button
                     size={"icon"}
                     aria-label="Skopiuj link z zaproszeniem"
@@ -146,7 +153,7 @@ export const RetroActiveView: React.FC = () => {
               <GramophoneAction />
             </div>
 
-            <AvatarGroup className="pt-2">
+            <AvatarGroup className="hidden pt-2 md:flex">
               {teamUsers
                 .filter((u) => u.id !== user?.id)
                 .map((teamUser) => {
@@ -163,12 +170,19 @@ export const RetroActiveView: React.FC = () => {
                           <UserAvatar
                             avatarUrl={activeUser.avatar_link}
                             name={teamUser.nick}
+                            className={cn(
+                              activeUser.isReady &&
+                                "ring-2 ring-primary ring-offset-2 ring-offset-walnut-deep",
+                            )}
                           >
                             {activeUser.isReady && <AvatarStatus />}
                           </UserAvatar>
                         }
                       />
-                      <TooltipContent>{teamUser.nick}</TooltipContent>
+                      <TooltipContent>
+                        {teamUser.nick}
+                        {activeUser.isReady ? " (gotowy/a)" : ""}
+                      </TooltipContent>
                     </Tooltip>
                   );
                 })}

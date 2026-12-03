@@ -7,10 +7,13 @@ import { setRedirectPath } from "@/hooks/useRedirect";
 interface RequireAuthProps {
   children?: React.ReactNode;
   fallback?: React.ReactNode;
+  /** Render the fallback instead of the loader while the user is fetched. */
+  showFallbackWhileLoading?: boolean;
 }
 
 export const RequireAuth: React.FC<RequireAuthProps> = ({
   fallback,
+  showFallbackWhileLoading = false,
   children,
 }) => {
   const { user, isFetchingUser } = useUser();
@@ -20,7 +23,7 @@ export const RequireAuth: React.FC<RequireAuthProps> = ({
     return <>{children}</>;
   }
 
-  if (isFetchingUser) {
+  if (isFetchingUser && !(showFallbackWhileLoading && fallback !== undefined)) {
     return <Loader />;
   }
 

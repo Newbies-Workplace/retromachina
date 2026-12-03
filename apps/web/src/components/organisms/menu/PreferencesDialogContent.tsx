@@ -55,22 +55,26 @@ export const PreferencesDialogContent = () => {
           Efekty dźwiękowe w aplikacji
         </div>
 
-        <Slider
-          value={[tempVolumeLevel]}
-          onValueChange={(value) => {
-            setTempVolumeLevel(value as number);
-          }}
-          onValueCommitted={async (value) => {
-            const level = value as number;
-            setTempVolumeLevel(level);
-            setVolumeLevel(level);
+        <div className={"flex items-center gap-3"}>
+          <Slider
+            aria-label={"Głośność efektów"}
+            value={[tempVolumeLevel]}
+            onValueChange={(value) => {
+              setTempVolumeLevel(value as number);
+            }}
+            onValueCommitted={async (value) => {
+              const level = value as number;
+              setTempVolumeLevel(level);
+              setVolumeLevel(level);
 
-            await playAudio(readySingleSound, { volumeLevel: level });
-          }}
-          min={0}
-          max={1}
-          step={0.05}
-        />
+              await playAudio(readySingleSound, { volumeLevel: level });
+            }}
+            min={0}
+            max={1}
+            step={0.05}
+          />
+          <VolumeValue level={tempVolumeLevel} />
+        </div>
 
         <div className={"flex flex-row gap-2 items-center mt-4"}>
           <MusicIcon className={"size-6"} />
@@ -135,9 +139,7 @@ export const PreferencesDialogContent = () => {
       </div>
 
       <DialogFooter>
-        <DialogClose
-          render={<Button variant={"destructive"}>Zamknij</Button>}
-        />
+        <DialogClose render={<Button variant={"outline"}>Zamknij</Button>} />
       </DialogFooter>
     </DialogContent>
   );
@@ -150,24 +152,37 @@ export const MusicPreferenceSlider = () => {
   const { playAudio } = useAudio();
 
   return (
-    <Slider
-      value={[tempMusicVolumeLevel]}
-      onValueChange={(value) => {
-        setTempMusicVolumeLevel(value as number);
-      }}
-      onValueCommitted={async (value) => {
-        const level = value as number;
-        setTempMusicVolumeLevel(level);
-        setMusicVolumeLevel(level);
+    <div className={"flex items-center gap-3"}>
+      <Slider
+        aria-label={"Głośność muzyki"}
+        value={[tempMusicVolumeLevel]}
+        onValueChange={(value) => {
+          setTempMusicVolumeLevel(value as number);
+        }}
+        onValueCommitted={async (value) => {
+          const level = value as number;
+          setTempMusicVolumeLevel(level);
+          setMusicVolumeLevel(level);
 
-        await playAudio(readySingleSound, {
-          volumeLevel: level,
-          channel: "music",
-        });
-      }}
-      min={0}
-      max={1}
-      step={0.05}
-    />
+          await playAudio(readySingleSound, {
+            volumeLevel: level,
+            channel: "music",
+          });
+        }}
+        min={0}
+        max={1}
+        step={0.05}
+      />
+      <VolumeValue level={tempMusicVolumeLevel} />
+    </div>
   );
 };
+
+const VolumeValue = ({ level }: { level: number }) => (
+  <output
+    aria-live="polite"
+    className={"w-12 shrink-0 text-right font-mono text-sm tabular-nums"}
+  >
+    {Math.round(level * 100)}%
+  </output>
+);

@@ -51,11 +51,11 @@ export const StageHelp: React.FC<StageHelpProps> = ({
         data-testid="stage-help"
         onClick={() => setPinned((value) => !value)}
         className={
-          "flex h-11 cursor-pointer items-center gap-2 rounded-full border-2 border-walnut-deep bg-walnut px-3 text-sm font-semibold text-secondary-foreground shadow-md transition-colors hover:bg-walnut-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          "flex h-11 cursor-pointer items-center justify-center gap-2 rounded-full max-sm:w-11 max-sm:px-0 border-2 border-walnut-deep bg-walnut px-3 text-sm font-semibold text-secondary-foreground shadow-md transition-colors hover:bg-walnut-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         }
       >
         <CircleHelpIcon aria-hidden="true" className={"size-5"} />
-        <span>{stage.name}</span>
+        <span className={"max-sm:sr-only"}>{stage.name}</span>
       </button>
 
       <section

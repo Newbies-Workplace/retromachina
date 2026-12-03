@@ -188,7 +188,7 @@ export const TeamCard: React.FC<TeamRetroListProps> = ({
           >
             <span
               className={
-                "flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-destructive"
+                "flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-destructive-text"
               }
             >
               <span

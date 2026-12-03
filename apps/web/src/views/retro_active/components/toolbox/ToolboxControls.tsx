@@ -71,7 +71,7 @@ export function ToolboxNavigation({
             <TooltipTrigger
               render={
                 <Button
-                  className="h-full min-w-0 shrink grow p-0"
+                  className="h-full min-w-10 shrink grow p-0"
                   aria-label="Poprzedni etap"
                   data-testid="prev-stage"
                   disabled
@@ -86,7 +86,7 @@ export function ToolboxNavigation({
             <TooltipTrigger
               render={
                 <Button
-                  className="h-full min-w-0 shrink grow p-0"
+                  className="h-full min-w-10 shrink grow p-0"
                   aria-label={continueWarmupLabel}
                   disabled={!canContinueWarmup}
                   onClick={continueWarmup}
@@ -107,7 +107,7 @@ export function ToolboxNavigation({
           <TooltipTrigger
             render={
               <Button
-                className="h-full min-w-0 shrink grow p-0"
+                className="h-full min-w-10 shrink grow p-0"
                 aria-label="Poprzedni etap"
                 data-testid="prev-stage"
                 disabled={prevDisabled}
@@ -123,7 +123,7 @@ export function ToolboxNavigation({
           <TooltipTrigger
             render={
               <Button
-                className="h-full min-w-0 shrink grow p-0"
+                className="h-full min-w-10 shrink grow p-0"
                 aria-label="Następny etap"
                 data-testid="next-stage"
                 disabled={nextDisabled}

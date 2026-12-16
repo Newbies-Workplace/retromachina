@@ -18,7 +18,7 @@ services:
       - retro-db:/backup/retromachina:ro
       - /var/run/docker.sock:/var/run/docker.sock:ro
   retro-db:
-    image: mariadb:10.7
+    image: mariadb:10.11
     restart: unless-stopped
     container_name: retro-db
     labels:
@@ -27,10 +27,16 @@ services:
       - retro-db:/var/lib/mysql
     environment:
       MARIADB_AUTO_UPGRADE: 1
-      MYSQL_ROOT_PASSWORD: retro
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?set MYSQL_ROOT_PASSWORD}
       MYSQL_DATABASE: retro
     ports:
       - "127.0.0.1:3306:3306"
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
     networks:
       - retro-back-local
   retro-web:
@@ -41,7 +47,7 @@ services:
       - RETRO_WEB_SOCKET_URL
     container_name: retro-web
     ports:
-      - "80:8080"
+      - "127.0.0.1:80:8080"
     networks:
       - reverse-proxy_global
   retro-api:
@@ -55,13 +61,14 @@ services:
       - DATABASE_URL
       - CALLBACK_URL
     ports:
-      - "3000:3000"
-      - "3001:3001"
+      - "127.0.0.1:3000:3000"
+      - "127.0.0.1:3001:3001"
     networks:
       - retro-back-local
       - reverse-proxy_global
     depends_on:
-      - retro-db
+      retro-db:
+        condition: service_healthy
 
 networks:
   retro-back-local:

@@ -4,7 +4,7 @@ name: "retromachina-monorepo"
 
 services:
   retro-db:
-    image: mariadb:10.7
+    image: mariadb:10.11
     restart: unless-stopped
     container_name: retro-db
     volumes:

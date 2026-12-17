@@ -332,37 +332,39 @@ export const Toolbox: React.FC = () => {
       )}
 
       <TooltipProvider delay={700}>
-        <div
-          data-testid="retro-toolbar"
-          className="relative mx-auto grid w-full max-w-3xl grid-cols-7 gap-2 max-sm:grid-cols-[repeat(5,minmax(0,1fr))_5.5rem_minmax(0,1fr)] max-sm:gap-1.5 rounded-t-2xl border-2 border-b-0 border-walnut-deep bg-walnut p-2 shadow-lg pointer-events-auto"
-        >
+        <div className="relative mx-auto w-full max-w-3xl">
           {roomState && (
             <StageHelp
               roomState={roomState}
-              className={
-                "absolute bottom-full left-2 mb-2 min-[1120px]:right-full min-[1120px]:bottom-3 min-[1120px]:left-auto min-[1120px]:mr-3 min-[1120px]:mb-0"
-              }
+              className={"absolute bottom-full left-4"}
             />
           )}
-          {toolbarSlotKeys.map((slotKey, index) => {
-            if (isWarmupDrawAction && index === TOOLBAR_SLOT.roomAction) {
-              return null;
-            }
+          <div
+            data-testid="retro-toolbar"
+            className="relative grid w-full grid-cols-7 gap-2 max-sm:grid-cols-[repeat(5,minmax(0,1fr))_5.5rem_minmax(0,1fr)] max-sm:gap-1.5 rounded-t-2xl border-2 border-b-0 border-walnut-deep bg-walnut p-2 shadow-lg pointer-events-auto"
+          >
+            {toolbarSlotKeys.map((slotKey, index) => {
+              if (isWarmupDrawAction && index === TOOLBAR_SLOT.roomAction) {
+                return null;
+              }
 
-            return (
-              <div
-                className="relative h-16 min-w-0"
-                key={slotKey}
-                style={{
-                  gridColumn: `${index + 1} / span ${
-                    isWarmupDrawAction && index === TOOLBAR_SLOT.leading ? 2 : 1
-                  }`,
-                }}
-              >
-                {toolbarSlots[index]}
-              </div>
-            );
-          })}
+              return (
+                <div
+                  className="relative h-16 min-w-0"
+                  key={slotKey}
+                  style={{
+                    gridColumn: `${index + 1} / span ${
+                      isWarmupDrawAction && index === TOOLBAR_SLOT.leading
+                        ? 2
+                        : 1
+                    }`,
+                  }}
+                >
+                  {toolbarSlots[index]}
+                </div>
+              );
+            })}
+          </div>
         </div>
       </TooltipProvider>
     </div>

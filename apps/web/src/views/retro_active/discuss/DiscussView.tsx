@@ -23,7 +23,6 @@ import { useRetro } from "@/context/retro/RetroContext.hook";
 import { useUser } from "@/context/user/UserContext.hook";
 import { type Group, groupCards } from "@/lib/groupCards";
 import { pluralText } from "@/lib/pluralText";
-import { cn } from "@/lib/utils";
 
 export const DiscussView = () => {
   const { cards, votes, discussionCardId } = useRetro();
@@ -62,6 +61,14 @@ export const DiscussView = () => {
 const InAMomentSection: React.FC<{ groups: Group[] }> = ({ groups }) => {
   const { teamUsers, discussionCardId } = useRetro();
 
+  const upcoming = useMemo(() => {
+    const sorted = [...groups].sort((a, b) => b.votes.length - a.votes.length);
+    const discussIndex = sorted.findIndex(
+      (g) => g.parentCardId === discussionCardId,
+    );
+    return sorted.slice(discussIndex + 1);
+  }, [groups, discussionCardId]);
+
   return (
     <Sidebar
       variant="floating"
@@ -76,55 +83,57 @@ const InAMomentSection: React.FC<{ groups: Group[] }> = ({ groups }) => {
 
       <SidebarContent>
         <SidebarGroup className={"flex flex-col gap-2"}>
-          {[...groups]
-            .sort((a, b) => b.votes.length - a.votes.length)
-            .filter((_, groupIndex, sorted) => {
-              const discussIndex = sorted.findIndex(
-                (g) => g.parentCardId === discussionCardId,
-              );
-              return discussIndex < groupIndex;
-            })
-            .map((group) => {
-              return (
-                <CardGroup
-                  columnId={"next"}
-                  key={`${group.parentCardId}-in-a-moment`}
-                  parentCardId={group.parentCardId}
-                >
-                  {group.cards.map((card, index) => {
-                    const author = teamUsers.find(
-                      (user) => user.id === card.authorId,
-                    );
+          {upcoming.length === 0 && (
+            <p
+              data-testid="upcoming-empty"
+              className={
+                "m-0 rounded-xl border-2 border-dashed border-border p-4 text-center text-sm text-muted-foreground"
+              }
+            >
+              To ostatni temat. Po nim zostaje już tylko podsumowanie retro.
+            </p>
+          )}
+          {upcoming.map((group) => {
+            return (
+              <CardGroup
+                columnId={"next"}
+                key={`${group.parentCardId}-in-a-moment`}
+                parentCardId={group.parentCardId}
+              >
+                {group.cards.map((card, index) => {
+                  const author = teamUsers.find(
+                    (user) => user.id === card.authorId,
+                  );
 
-                    return (
-                      <Card
-                        id={card.id}
-                        key={`${card.id}-in-a-moment`}
-                        style={{ marginTop: index === 0 ? 0 : -80 }}
-                      >
-                        <CardContent text={card.text} />
-                        <CardAuthor
-                          author={{
-                            avatar: author?.avatar_link || "",
-                            name: author?.nick || "",
-                            id: card.authorId,
-                          }}
-                        />
-                        {group.cards.length === index + 1 && (
-                          <CardActions>
-                            <div className={"flex justify-center grow w-8"}>
-                              <span className={"self-center"}>
-                                {group.votes.length}
-                              </span>
-                            </div>
-                          </CardActions>
-                        )}
-                      </Card>
-                    );
-                  })}
-                </CardGroup>
-              );
-            })}
+                  return (
+                    <Card
+                      id={card.id}
+                      key={`${card.id}-in-a-moment`}
+                      style={{ marginTop: index === 0 ? 0 : -80 }}
+                    >
+                      <CardContent text={card.text} />
+                      <CardAuthor
+                        author={{
+                          avatar: author?.avatar_link || "",
+                          name: author?.nick || "",
+                          id: card.authorId,
+                        }}
+                      />
+                      {group.cards.length === index + 1 && (
+                        <CardActions>
+                          <div className={"flex justify-center grow w-8"}>
+                            <span className={"self-center"}>
+                              {group.votes.length}
+                            </span>
+                          </div>
+                        </CardActions>
+                      )}
+                    </Card>
+                  );
+                })}
+              </CardGroup>
+            );
+          })}
         </SidebarGroup>
       </SidebarContent>
     </Sidebar>
@@ -171,44 +180,58 @@ const CurrentlyDiscussedGroupSection: React.FC<{
       </div>
 
       <div
-        className={cn(
-          "mx-auto flex w-full max-w-3xl flex-col gap-1 bg-note p-4 sm:p-8 border-2 border-accent rounded-2xl shadow-md text-lg sm:text-2xl wrap-break-word whitespace-pre-line",
-        )}
+        className={
+          "mx-auto flex w-full max-w-3xl flex-col rounded-2xl border-2 border-accent bg-note text-note-foreground shadow-md"
+        }
       >
-        {group.cards.map((card) => {
-          const author = teamUsers.find((u) => u.id === card.authorId);
+        <ul
+          className={"m-0 flex list-none flex-col divide-y divide-border p-0"}
+        >
+          {group.cards.map((card) => {
+            const author = teamUsers.find((u) => u.id === card.authorId);
 
-          return (
-            <div key={card.id} className={"flex gap-2 mb-4"}>
-              <UserAvatar
-                size={"sm"}
-                avatarUrl={author?.avatar_link}
-                name={author?.nick}
-              />
+            return (
+              <li
+                key={card.id}
+                className={"flex items-start gap-3 px-4 py-3 sm:px-5"}
+              >
+                <UserAvatar
+                  size={"sm"}
+                  className={"shrink-0"}
+                  avatarUrl={author?.avatar_link}
+                  name={author?.nick}
+                />
+                <p
+                  className={
+                    "m-0 min-w-0 text-base leading-snug wrap-break-word whitespace-pre-line sm:text-lg"
+                  }
+                >
+                  {card.text}
+                </p>
+              </li>
+            );
+          })}
+        </ul>
 
-              {card.text}
-            </div>
-          );
-        })}
-
-        <span
+        <div
           className={
-            "mt-auto flex items-end justify-end font-mono text-sm font-semibold text-muted-foreground"
+            "flex flex-wrap items-center justify-end gap-2 border-t border-border px-4 py-2 sm:px-5"
           }
         >
-          {group.votes.length}{" "}
-          {pluralText(group.votes.length, {
-            one: "głos",
-            few: "głosy",
-            other: "głosów",
-          })}
-        </span>
-      </div>
-
-      <div className={"mx-auto flex w-full max-w-3xl gap-4 justify-end"}>
-        {hasCurrentUserVotedOnDiscussedGroup && (
-          <Badge>zagłosowałeś/aś na ten temat</Badge>
-        )}
+          {hasCurrentUserVotedOnDiscussedGroup && (
+            <Badge>zagłosowałeś/aś na ten temat</Badge>
+          )}
+          <span
+            className={"font-mono text-sm font-semibold text-muted-foreground"}
+          >
+            {group.votes.length}{" "}
+            {pluralText(group.votes.length, {
+              one: "głos",
+              few: "głosy",
+              other: "głosów",
+            })}
+          </span>
+        </div>
       </div>
 
       <ActionPointsSection />

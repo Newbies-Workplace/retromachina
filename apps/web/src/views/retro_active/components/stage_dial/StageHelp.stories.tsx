@@ -4,7 +4,7 @@ import { StageHelp } from "./StageHelp";
 const meta = {
   title: "retro/StageHelp",
   component: StageHelp,
-  args: { roomState: "vote" },
+  args: { roomState: "vote", className: "absolute bottom-full left-4" },
   argTypes: {
     roomState: {
       control: "inline-radio",
@@ -14,7 +14,7 @@ const meta = {
   parameters: { layout: "centered" },
   decorators: [
     (Story) => (
-      <div className="relative mt-72 h-12 w-80">
+      <div className="relative mt-72 h-12 w-96 rounded-t-2xl bg-walnut">
         <Story />
       </div>
     ),

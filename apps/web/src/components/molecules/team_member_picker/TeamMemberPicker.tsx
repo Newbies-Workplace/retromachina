@@ -117,15 +117,27 @@ export const TeamMemberPicker: React.FC<UserPickerProps> = ({ teamId }) => {
         />
 
         {email.length > 0 && (
-          <XIcon
+          <Button
+            type="button"
+            variant={"ghost"}
+            size={"icon"}
             data-testid={"clear-user-email"}
             aria-label={"Wyczyść email"}
-            className={"min-w-4 min-h-4 cursor-pointer"}
             onClick={() => {
               setEmail("");
             }}
-          />
+          >
+            <XIcon aria-hidden="true" className={"size-4"} />
+          </Button>
         )}
+        <Button
+          type="button"
+          variant={"outline"}
+          data-testid={"add-user"}
+          onClick={onUserAdd}
+        >
+          Dodaj
+        </Button>
       </div>
     </div>
   );
@@ -159,7 +171,7 @@ const TeamMember: React.FC<UserProps> = ({
       data-testid="team-member-row"
       data-email={email}
       className={
-        "flex grow items-center bg-secondary/50 w-full gap-2.5 min-h-10 p-1.5 rounded-md shadow-sm [line-break:anywhere]"
+        "flex grow items-center bg-card text-card-foreground border border-border w-full gap-2.5 min-h-10 p-1.5 rounded-md [line-break:anywhere]"
       }
     >
       <UserAvatar size={"sm"} avatarUrl={avatarUrl} name={email} />
@@ -201,7 +213,7 @@ const TeamMember: React.FC<UserProps> = ({
           onClick={onDelete}
           variant={"destructive"}
         >
-          <XIcon className={"min-w-4 min-h-4 cursor-pointer"} />
+          <XIcon aria-hidden="true" className={"size-4"} />
         </Button>
       )}
     </div>

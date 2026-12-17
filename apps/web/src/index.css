@@ -4,84 +4,109 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-    --font-mono: "JetBrains Mono", monospace;
+    /* Retromachine "Hi-fi z lat 70." tokens. One value per role; the dark
+       theme stays in walnut tones (no green hues). */
+    --font-sans: "Rubik Variable", "Rubik", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
-    --background: #F4F2E6;
-    --foreground: oklch(0.145 0 0);
-    --card: #f8e2c3;
-    --card-foreground: oklch(0.145 0 0);
-    --popover: #F4F2E6;
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: #73BDA8;
-    --primary-foreground: oklch(0.145 0 0);
-    --secondary: #946847;
-    --secondary-foreground: #F4F2E6;
-    --muted: #c3c1b7;
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.7951 0.1631 68.6392);
-    --accent-foreground: oklch(0.205 0 0);
-    --destructive: #DC6E47;
-    --destructive-foreground: oklch(1.0000 0 0);
-    --border: #cfc5b5;
-    --input: oklch(0.754 0 89.876);
-    --ring: oklch(0.7951 0.1631 68.6392);
+    --background: #f4eedc;
+    --foreground: #2a1d14;
+    --card: #fbf7ec;
+    --card-foreground: #2a1d14;
+    /* Sticky notes / retro cards sitting on a card surface */
+    --note: #fffdf6;
+    --note-foreground: #2a1d14;
+    --popover: #fffdf6;
+    --popover-foreground: #2a1d14;
+    --primary: #2a7d6c;
+    --primary-foreground: #ffffff;
+    --link: #2a7d6c;
+    --secondary: #8a5a3b;
+    --secondary-foreground: #fbf3e2;
+    --muted: #ebe2cd;
+    --muted-foreground: #6e5a4a;
+    --accent: #e2a73a;
+    --accent-foreground: #2a1d14;
+    --destructive: #c24e26;
+    --destructive-foreground: #ffffff;
+    --destructive-text: #c24e26;
+    --border: #ddd0b6;
+    --input: #cfc0a2;
+    --ring: #e2a73a;
+    /* Walnut header and the dial / tape counter "display" */
+    --walnut: #8a5a3b;
+    --walnut-deep: #6f4529;
+    --display: #1f150f;
+    --display-foreground: #ffe1a0;
+    --bg-pattern: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22432%22 height=%22288%22 viewBox=%220 0 432 288%22%3E%3Crect x=%228%22 y=%228%22 width=%22128%22 height=%22128%22 rx=%226%22 fill=%22%238a5a3b14%22/%3E%3Cg transform=%22translate%2856 56%29 scale%281.333%29%22 fill=%22none%22 stroke=%22%238a5a3b55%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%228%22 y=%222%22 width=%228%22 height=%224%22 rx=%221%22/%3E%3Cpath d=%22M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2%22/%3E%3Cpath d=%22m9 14 2 2 4-4%22/%3E%3C/g%3E%3Crect x=%22152%22 y=%228%22 width=%22128%22 height=%22128%22 rx=%226%22 fill=%22%238a5a3b14%22/%3E%3Cg transform=%22translate%28200 56%29 scale%281.333%29%22 fill=%22none%22 stroke=%22%238a5a3b55%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z%22/%3E%3Cpath d=%22M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7%22/%3E%3Cpath d=%22M7 3v4a1 1 0 0 0 1 1h7%22/%3E%3C/g%3E%3Crect x=%22296%22 y=%228%22 width=%22128%22 height=%22128%22 rx=%226%22 fill=%22%238a5a3b14%22/%3E%3Cg transform=%22translate%28344 56%29 scale%281.333%29%22 fill=%22none%22 stroke=%22%238a5a3b55%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M16 7h6v6%22/%3E%3Cpath d=%22m22 7-8.5 8.5-5-5L2 17%22/%3E%3C/g%3E%3Crect x=%228%22 y=%22152%22 width=%22128%22 height=%22128%22 rx=%226%22 fill=%22%238a5a3b14%22/%3E%3Cg transform=%22translate%2856 200%29 scale%281.333%29%22 fill=%22none%22 stroke=%22%238a5a3b55%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M16 7h6v6%22/%3E%3Cpath d=%22m22 7-8.5 8.5-5-5L2 17%22/%3E%3C/g%3E%3Crect x=%22152%22 y=%22152%22 width=%22128%22 height=%22128%22 rx=%226%22 fill=%22%238a5a3b14%22/%3E%3Cg transform=%22translate%28200 200%29 scale%281.333%29%22 fill=%22none%22 stroke=%22%238a5a3b55%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%228%22 y=%222%22 width=%228%22 height=%224%22 rx=%221%22/%3E%3Cpath d=%22M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2%22/%3E%3Cpath d=%22m9 14 2 2 4-4%22/%3E%3C/g%3E%3Crect x=%22296%22 y=%22152%22 width=%22128%22 height=%22128%22 rx=%226%22 fill=%22%238a5a3b14%22/%3E%3Cg transform=%22translate%28344 200%29 scale%281.333%29%22 fill=%22none%22 stroke=%22%238a5a3b55%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z%22/%3E%3Cpath d=%22M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7%22/%3E%3Cpath d=%22M7 3v4a1 1 0 0 0 1 1h7%22/%3E%3C/g%3E%3C/svg%3E");
 
     --radius: 0.625rem;
 
-    --shadow-x: 4px;
-    --shadow-y: 0px;
+    --shadow-x: 0px;
+    --shadow-y: 4px;
     --shadow-blur: 0px;
     --shadow-spread: 0px;
     --shadow-opacity: 1;
-    --shadow-color: rgba(0,0,0,0.25);
-    --shadow-2xs: 0px 4px 0px rgba(0,0,0,0.25);
-    --shadow-xs: 0px 4px 0px rgba(0,0,0,0.25);
-    --shadow-sm: 0 2px 5px rgba(67, 46, 32, 0.14);
-    --shadow: 0 4px 12px rgba(67, 46, 32, 0.16);
-    --shadow-md: 0 8px 24px rgba(67, 46, 32, 0.18);
-    --shadow-lg: 0 18px 44px rgba(67, 46, 32, 0.2);
-    --shadow-xl: 0px 4px 0px rgba(0,0,0,0.25);
-    --shadow-2xl: 0px 4px 0px rgba(0,0,0,0.25);
-    --tracking-normal: 0.02em;
+    --shadow-color: rgba(42, 29, 20, 0.2);
+    --shadow-2xs: 0px 2px 0px rgba(42, 29, 20, 0.2);
+    --shadow-xs: 0px 4px 0px rgba(42, 29, 20, 0.2);
+    --shadow-sm: 0 3px 0 rgba(42, 29, 20, 0.16);
+    --shadow: 0 4px 0 rgba(42, 29, 20, 0.18);
+    --shadow-md: 0 5px 0 rgba(42, 29, 20, 0.2);
+    --shadow-lg: 0 8px 24px rgba(67, 46, 32, 0.2);
+    --shadow-xl: 0px 4px 0px rgba(42, 29, 20, 0.2);
+    --shadow-2xl: 0px 4px 0px rgba(42, 29, 20, 0.2);
+    --tracking-normal: 0em;
     --spacing: 0.25rem;
-    --sidebar: hsl(0 0% 98%);
-    --sidebar-foreground: hsl(240 5.3% 26.1%);
-    --sidebar-primary: hsl(240 5.9% 10%);
-    --sidebar-primary-foreground: hsl(0 0% 98%);
-    --sidebar-accent: hsl(240 4.8% 95.9%);
-    --sidebar-accent-foreground: hsl(240 5.9% 10%);
-    --sidebar-border: hsl(220 13% 91%);
-    --sidebar-ring: hsl(217.2 91.2% 59.8%);
+    --sidebar: var(--card);
+    --sidebar-foreground: var(--foreground);
+    --sidebar-primary: var(--primary);
+    --sidebar-primary-foreground: var(--primary-foreground);
+    --sidebar-accent: var(--muted);
+    --sidebar-accent-foreground: var(--foreground);
+    --sidebar-border: var(--border);
+    --sidebar-ring: var(--ring);
 }
 
 .dark {
-    --background: oklch(0.222 0.004 84.588);
-    --foreground: oklch(0.9809 0.0260 91.6197);
-    --card: #3b302a;
-    --card-foreground: oklch(0.9809 0.0260 91.6197);
-    --popover: oklch(0.2283 0.0445 158.2398);
-    --popover-foreground: oklch(0.9809 0.0260 91.6197);
-    --primary: #91b6a2;
-    --primary-foreground: #17211c;
-    --secondary: #322822;
-    --secondary-foreground: #F4F2E6;
-    --muted: oklch(0.2724 0.0467 159.1721);
-    --muted-foreground: oklch(0.8253 0.0270 91.6606);
-    --accent: oklch(0.7951 0.1631 68.6392);
-    --accent-foreground: oklch(0.1292 0.0270 165.3808);
-    --destructive: #b75838;
-    --destructive-foreground: oklch(1.0000 0 0);
-    --border: #67584f;
-    --input: oklch(0.2642 0.0387 160.3481);
-    --ring: oklch(0.7951 0.1631 68.6392);
-    --sidebar: hsl(240 5.9% 10%);
-    --sidebar-foreground: hsl(240 4.8% 95.9%);
-    --sidebar-primary: hsl(224.3 76.3% 48%);
-    --sidebar-primary-foreground: hsl(0 0% 100%);
-    --sidebar-accent: hsl(240 3.7% 15.9%);
-    --sidebar-accent-foreground: hsl(240 4.8% 95.9%);
-    --sidebar-border: hsl(240 3.7% 15.9%);
-    --sidebar-ring: hsl(217.2 91.2% 59.8%);
+    --background: #1b1511;
+    --foreground: #f3e9d4;
+    --card: #251d17;
+    --card-foreground: #f3e9d4;
+    --note: #2f251d;
+    --note-foreground: #f3e9d4;
+    --popover: #2f251d;
+    --popover-foreground: #f3e9d4;
+    /* Same white text on primary as in the day theme (4.8:1). */
+    --primary: #28806e;
+    --primary-foreground: #ffffff;
+    --link: #7cc4b0;
+    --secondary: #3b2a1f;
+    --secondary-foreground: #f3e9d4;
+    --muted: #2f251d;
+    --muted-foreground: #c2b19c;
+    --accent: #f0c060;
+    --accent-foreground: #2a1d14;
+    /* White text on destructive like on primary; a lighter tone for text. */
+    --destructive: #c24e26;
+    --destructive-foreground: #ffffff;
+    --destructive-text: #f08156;
+    --border: #47392d;
+    --input: #5a4838;
+    --ring: #f0c060;
+    --walnut: #3b2a1f;
+    --walnut-deep: #2a1d15;
+    --display: #120c08;
+    --display-foreground: #ffe1a0;
+    --bg-pattern: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22432%22 height=%22288%22 viewBox=%220 0 432 288%22%3E%3Crect x=%228%22 y=%228%22 width=%22128%22 height=%22128%22 rx=%226%22 fill=%22%23f3e9d40a%22/%3E%3Cg transform=%22translate%2856 56%29 scale%281.333%29%22 fill=%22none%22 stroke=%22%23f3e9d433%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%228%22 y=%222%22 width=%228%22 height=%224%22 rx=%221%22/%3E%3Cpath d=%22M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2%22/%3E%3Cpath d=%22m9 14 2 2 4-4%22/%3E%3C/g%3E%3Crect x=%22152%22 y=%228%22 width=%22128%22 height=%22128%22 rx=%226%22 fill=%22%23f3e9d40a%22/%3E%3Cg transform=%22translate%28200 56%29 scale%281.333%29%22 fill=%22none%22 stroke=%22%23f3e9d433%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z%22/%3E%3Cpath d=%22M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7%22/%3E%3Cpath d=%22M7 3v4a1 1 0 0 0 1 1h7%22/%3E%3C/g%3E%3Crect x=%22296%22 y=%228%22 width=%22128%22 height=%22128%22 rx=%226%22 fill=%22%23f3e9d40a%22/%3E%3Cg transform=%22translate%28344 56%29 scale%281.333%29%22 fill=%22none%22 stroke=%22%23f3e9d433%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M16 7h6v6%22/%3E%3Cpath d=%22m22 7-8.5 8.5-5-5L2 17%22/%3E%3C/g%3E%3Crect x=%228%22 y=%22152%22 width=%22128%22 height=%22128%22 rx=%226%22 fill=%22%23f3e9d40a%22/%3E%3Cg transform=%22translate%2856 200%29 scale%281.333%29%22 fill=%22none%22 stroke=%22%23f3e9d433%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M16 7h6v6%22/%3E%3Cpath d=%22m22 7-8.5 8.5-5-5L2 17%22/%3E%3C/g%3E%3Crect x=%22152%22 y=%22152%22 width=%22128%22 height=%22128%22 rx=%226%22 fill=%22%23f3e9d40a%22/%3E%3Cg transform=%22translate%28200 200%29 scale%281.333%29%22 fill=%22none%22 stroke=%22%23f3e9d433%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%228%22 y=%222%22 width=%228%22 height=%224%22 rx=%221%22/%3E%3Cpath d=%22M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2%22/%3E%3Cpath d=%22m9 14 2 2 4-4%22/%3E%3C/g%3E%3Crect x=%22296%22 y=%22152%22 width=%22128%22 height=%22128%22 rx=%226%22 fill=%22%23f3e9d40a%22/%3E%3Cg transform=%22translate%28344 200%29 scale%281.333%29%22 fill=%22none%22 stroke=%22%23f3e9d433%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z%22/%3E%3Cpath d=%22M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7%22/%3E%3Cpath d=%22M7 3v4a1 1 0 0 0 1 1h7%22/%3E%3C/g%3E%3C/svg%3E");
+    --shadow-color: rgba(0, 0, 0, 0.5);
+    --shadow-2xs: 0px 2px 0px rgba(0, 0, 0, 0.5);
+    --shadow-xs: 0px 4px 0px rgba(0, 0, 0, 0.5);
+    --shadow-sm: 0 3px 0 rgba(0, 0, 0, 0.45);
+    --shadow: 0 4px 0 rgba(0, 0, 0, 0.5);
+    --shadow-md: 0 5px 0 rgba(0, 0, 0, 0.5);
+    --shadow-xl: 0px 4px 0px rgba(0, 0, 0, 0.5);
+    --shadow-2xl: 0px 4px 0px rgba(0, 0, 0, 0.5);
 }
 
 @theme {
@@ -91,10 +116,17 @@
     --color-foreground: var(--foreground);
     --color-card: var(--card);
     --color-card-foreground: var(--card-foreground);
+    --color-note: var(--note);
+    --color-note-foreground: var(--note-foreground);
+    --color-walnut: var(--walnut);
+    --color-walnut-deep: var(--walnut-deep);
+    --color-display: var(--display);
+    --color-display-foreground: var(--display-foreground);
     --color-popover: var(--popover);
     --color-popover-foreground: var(--popover-foreground);
     --color-primary: var(--primary);
     --color-primary-foreground: var(--primary-foreground);
+    --color-link: var(--link);
     --color-secondary: var(--secondary);
     --color-secondary-foreground: var(--secondary-foreground);
     --color-muted: var(--muted);
@@ -103,6 +135,7 @@
     --color-accent-foreground: var(--accent-foreground);
     --color-destructive: var(--destructive);
     --color-destructive-foreground: var(--destructive-foreground);
+    --color-destructive-text: var(--destructive-text);
     --color-border: var(--border);
     --color-input: var(--input);
     --color-ring: var(--ring);
@@ -144,14 +177,12 @@
     }
 }
 
+/* Harlow Solid Italic has no Polish diacritics except "ó": use it only for
+   the logo and decorative words without ą ć ę ł ń ś ź ż. */
 @font-face {
     font-family: "Harlow Solid Italic";
-    src: url("assets/fonts/Harlow_Solid_Italic.TTF") format("truetype");
-}
-
-@font-face {
-    font-family: 'JetBrains Mono', monospace;
-    src: url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@100;400;500;700&display=swap');
+    src: url("assets/fonts/harlow-solid-italic.woff2") format("woff2");
+    font-display: swap;
 }
 
 @utility animate-timer-blink {
@@ -233,7 +264,7 @@
 }
 
 body, main {
-    @apply min-h-full p-0 m-0 bg-background font-mono;
+    @apply min-h-full p-0 m-0 bg-background font-sans;
 }
 
 ::selection {

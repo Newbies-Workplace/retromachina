@@ -207,7 +207,7 @@ export const DeckPicker: React.FC<DeckPickerProps> = ({
           }}
         >
           <DialogContent showCloseButton={false} forceOverlay>
-            <DialogHeader className="bg-destructive text-foreground">
+            <DialogHeader className="bg-destructive text-destructive-foreground">
               <DialogTitle>Usunąć talię?</DialogTitle>
             </DialogHeader>
             <DialogDescription className="text-foreground">

@@ -1,0 +1,3 @@
+# React Doctor: report React issues introduced on this branch (vs origin/main) before pushing.
+# Warnings are printed but do not block; errors block the push.
+npx react-doctor apps/web --scope changed --base origin/main --no-telemetry --no-supply-chain --verbose -y

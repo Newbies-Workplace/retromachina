@@ -40,7 +40,7 @@ export const TeamBoardEditView: React.FC = () => {
     return (
       <div>
         <Navbar />
-        loading
+        Ładowanie…
       </div>
     );
   }
@@ -100,19 +100,17 @@ export const TeamBoardEditView: React.FC = () => {
           <PageCardHeader>Edycja tablicy</PageCardHeader>
 
           <PageCardContent>
-            <div className={"flex justify-end"}>
-              <Button
-                disabled={board.columns.length >= MAX_COLUMNS}
-                onClick={onAddColumn}
-              >
-                <PlusIcon />
-                Nowa Kolumna
-              </Button>
-            </div>
+            <p className={"text-sm text-muted-foreground"}>
+              Przeciągnij kolumny, żeby zmienić ich kolejność. Do pierwszej
+              kolumny (z przerywaną ramką) trafiają action pointy z retro.
+              Możesz mieć najwyżej {MAX_COLUMNS} kolumn.
+            </p>
 
             <BoardCreator
               onColumnReorder={({ fromId, toId }) => {
-                const columns = board?.columns ?? [];
+                const columns = [...(board?.columns ?? [])].sort(
+                  (a, b) => a.order - b.order,
+                );
                 const fromIndex = columns.findIndex((c) => c.id === fromId);
                 const toIndex = columns.findIndex((c) => c.id === toId);
                 if (fromIndex === -1 || toIndex === -1) return;
@@ -133,7 +131,7 @@ export const TeamBoardEditView: React.FC = () => {
                 });
               }}
             >
-              {board.columns
+              {[...board.columns]
                 .sort((a, b) => a.order - b.order)
                 .map((col, index) => (
                   <BoardCreatorColumn
@@ -141,7 +139,11 @@ export const TeamBoardEditView: React.FC = () => {
                     key={col.id}
                     name={col.name}
                     desc={""}
-                    className={index === 0 ? "ring-primary ring-2" : undefined}
+                    className={
+                      index === 0
+                        ? "border-2 border-dashed border-accent"
+                        : undefined
+                    }
                     onChange={({ name }) =>
                       onChangeColumn(col.id, {
                         id: col.id,
@@ -154,10 +156,20 @@ export const TeamBoardEditView: React.FC = () => {
                 ))}
             </BoardCreator>
 
-            <Button className={"mt-4"} onClick={saveBoard}>
-              <SaveIcon />
-              Zapisz tablicę
-            </Button>
+            <div className={"mt-4 flex flex-wrap justify-between gap-2"}>
+              <Button
+                variant={"outline"}
+                disabled={board.columns.length >= MAX_COLUMNS}
+                onClick={onAddColumn}
+              >
+                <PlusIcon />
+                Nowa kolumna
+              </Button>
+              <Button onClick={saveBoard}>
+                <SaveIcon />
+                Zapisz tablicę
+              </Button>
+            </div>
           </PageCardContent>
         </PageCard>
       </ResponsivePageLayout>

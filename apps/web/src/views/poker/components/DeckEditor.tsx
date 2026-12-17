@@ -122,7 +122,7 @@ export const DeckEditor: React.FC<DeckEditorProps> = ({
       </fieldset>
 
       {showErrors && error && (
-        <p className="text-sm text-destructive" role="alert">
+        <p className="text-sm text-destructive-text" role="alert">
           {error}
         </p>
       )}

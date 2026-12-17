@@ -405,22 +405,22 @@ export class TeamService {
           create: [
             {
               id: backlogId,
-              name: "To do",
+              name: "Do zrobienia",
               order: 0,
             },
             {
               id: uuid(),
-              name: "In progress",
+              name: "W trakcie",
               order: 1,
             },
             {
               id: uuid(),
-              name: "Freezed",
-              order: 1,
+              name: "Wstrzymane",
+              order: 2,
             },
             {
               id: uuid(),
-              name: "Done",
+              name: "Zrobione",
               order: 3,
             },
           ],

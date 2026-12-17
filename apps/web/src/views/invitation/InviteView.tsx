@@ -65,23 +65,34 @@ export const InviteView: React.FC = () => {
       <Navbar />
 
       <AnimatedBackground>
-        <div
+        <section
           className={
-            "flex flex-col bg-background0 rounded-lg min-w-[500px] m-8"
+            "m-4 flex w-full max-w-md flex-col overflow-hidden rounded-2xl border-2 border-walnut-deep bg-card shadow-md"
           }
-          onClick={(e) => e.stopPropagation()}
+          aria-labelledby={"invite-title"}
         >
-          <div className={"flex flex-col bg-primary p-4 pb-2 rounded-t-lg "}>
-            <span className={"font-bold text-lg"}>Zaproszenia do zespołu</span>
+          <div className={"bg-walnut px-5 py-4 text-secondary-foreground"}>
+            <h1 id={"invite-title"} className={"m-0 text-lg font-semibold"}>
+              Zaproszenie do zespołu
+            </h1>
           </div>
 
-          <div className={"flex flex-col gap-2 p-4"}>
-            {team === undefined && <span>Ładowanie...</span>}
+          <div className={"flex flex-col items-center gap-4 p-6 text-center"}>
+            {team === undefined && (
+              <span className={"text-muted-foreground"}>Ładowanie…</span>
+            )}
             {team && (
               <>
-                <span> Otrzymałeś zaproszenie do zespołu {team?.name}</span>
+                <p className={"m-0"}>Dołączasz do zespołu</p>
+                <p className={"m-0 text-3xl font-semibold"}>{team.name}</p>
+                <p className={"m-0 text-sm text-muted-foreground"}>
+                  Po dołączeniu zobaczysz tablicę zadań zespołu, a jeśli trwa
+                  retro, od razu do niego trafisz.
+                </p>
 
                 <Button
+                  size={"lg"}
+                  className={"h-11 w-full text-base"}
                   onClick={onJoinTeamPress}
                   data-testid={"join-team-button"}
                 >
@@ -90,7 +101,7 @@ export const InviteView: React.FC = () => {
               </>
             )}
           </div>
-        </div>
+        </section>
       </AnimatedBackground>
     </>
   );

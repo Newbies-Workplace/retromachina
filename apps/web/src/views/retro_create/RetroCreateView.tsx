@@ -80,9 +80,24 @@ export const RetroCreateView: React.FC = () => {
   const [warmups, setWarmups] = useState<WarmupLinkResponse[]>([]);
   const [warmupChoice, setWarmupChoice] = useState("random");
 
+  // Inline rather than calling randomizeTemplate: that function is declared
+  // after the early return below, so it does not exist yet when the user has
+  // no access to the team and this effect still runs.
   useEffect(() => {
-    randomizeTemplate();
-  }, []);
+    if (!hasTeamAccess) return;
+    getRandomTemplate(null)
+      .then((template) => {
+        setTemplateId(template.id);
+        setColumns(
+          template.columns.map((col) => ({
+            id: uuidv4(),
+            name: col.name,
+            desc: col.desc,
+          })),
+        );
+      })
+      .catch(console.log);
+  }, [hasTeamAccess]);
 
   useEffect(() => {
     if (!hasTeamAccess) return;
@@ -155,11 +170,21 @@ export const RetroCreateView: React.FC = () => {
       .then((retro) => {
         const retroUrl = `${window.location.origin}/retro/${retro.data.id}`;
 
-        navigator.clipboard?.writeText(retroUrl).catch(console.log);
-
-        toast.success("Link został skopiowany do schowka", {
-          duration: 3000,
-        });
+        navigator.clipboard
+          ?.writeText(retroUrl)
+          .then(() => {
+            toast.success("Retro gotowe. Link do pokoju jest w schowku.", {
+              duration: 4000,
+            });
+          })
+          .catch(() => {
+            toast.success(
+              "Retro gotowe. Wyślij zespołowi link z paska adresu.",
+              {
+                duration: 4000,
+              },
+            );
+          });
 
         navigate(`/retro/${retro.data.id}`);
       })
@@ -195,7 +220,7 @@ export const RetroCreateView: React.FC = () => {
     return (
       <>
         <Navbar />
-        loading
+        Ładowanie…
       </>
     );
   }

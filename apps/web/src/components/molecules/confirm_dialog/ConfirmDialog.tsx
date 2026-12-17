@@ -1,6 +1,12 @@
 import type React from "react";
-import { Backdrop } from "@/components/molecules/backdrop/Backdrop";
 import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 
 export interface ConfirmDialogProps {
   title: string;
@@ -9,6 +15,7 @@ export interface ConfirmDialogProps {
   onDismiss?: () => void;
 }
 
+/** Yes/No question on top of the shared dialog: "Tak" is the primary action. */
 export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
   title,
   content,
@@ -16,42 +23,45 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
   onDismiss,
 }) => {
   return (
-    <Backdrop onDismiss={onDismiss}>
-      <div
-        className={
-          "flex flex-col min-w-125 min-h-35 p-4 bg-background rounded-lg"
-        }
-        onClick={(e) => e.stopPropagation()}
+    <Dialog
+      open
+      onOpenChange={(open) => {
+        if (!open) onDismiss?.();
+      }}
+    >
+      <DialogContent
+        role={"alertdialog"}
+        showCloseButton={false}
+        className={"sm:max-w-md"}
       >
-        <div
-          className={
-            "bg-destructive -mt-4 -mx-4 p-4 rounded-t-lg font-bold text-lg"
-          }
-        >
-          {title}
-        </div>
+        <DialogHeader>
+          <DialogTitle>{title}</DialogTitle>
+        </DialogHeader>
 
-        <div className={"flex p-4"}>{content}</div>
+        <p className={"m-0 text-base"}>{content}</p>
 
-        <div className={"flex justify-center items-center gap-4 mt-auto mb-2"}>
+        <DialogFooter className={"bg-transparent border-t-0 pt-0"}>
           <Button
-            data-testId={"confirm-dialog-no"}
-            className={"grow"}
+            data-testid={"confirm-dialog-no"}
+            className={"min-w-24"}
+            variant={"outline"}
+            size={"lg"}
             onClick={onDismiss}
           >
             Nie
           </Button>
 
           <Button
-            data-testId={"confirm-dialog-yes"}
-            className={"grow"}
-            variant={"destructive"}
+            data-testid={"confirm-dialog-yes"}
+            className={"min-w-24"}
+            size={"lg"}
+            autoFocus
             onClick={onConfirmed}
           >
             Tak
           </Button>
-        </div>
-      </div>
-    </Backdrop>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   );
 };

@@ -1,4 +1,5 @@
 import type { Locator, Page } from "@playwright/test";
+import { waitForStableBox } from "./waitForStableBox";
 
 type Position = "center" | "top" | "bottom";
 
@@ -20,8 +21,8 @@ export const dragTo = async ({
   targetPosition?: Position;
 }) => {
   const [sourceBox, targetBox] = await Promise.all([
-    source.boundingBox(),
-    target.boundingBox(),
+    waitForStableBox(source),
+    waitForStableBox(target),
   ]);
 
   if (!sourceBox || !targetBox) {

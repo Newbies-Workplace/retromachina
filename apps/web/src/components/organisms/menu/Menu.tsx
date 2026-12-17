@@ -25,7 +25,7 @@ interface MenuProps {
 }
 
 const menuItemClassName =
-  "h-9 cursor-pointer gap-3 rounded-lg px-3 text-[13px] font-medium transition-colors [&_svg]:text-current";
+  "h-9 cursor-pointer gap-3 rounded-lg px-3 text-sm font-medium transition-colors [&_svg]:text-current";
 
 export const Menu = ({ onOpenPreferences }: MenuProps) => {
   const navigate = useNavigate();
@@ -101,7 +101,7 @@ export const Menu = ({ onOpenPreferences }: MenuProps) => {
         <DropdownMenuItem className={menuItemClassName} asChild>
           <Link to="/team/create">
             <HandshakeIcon className="text-current" />
-            Stwórz Zespół
+            Stwórz zespół
           </Link>
         </DropdownMenuItem>
 
@@ -113,7 +113,7 @@ export const Menu = ({ onOpenPreferences }: MenuProps) => {
         </DropdownMenuItem>
 
         <DropdownMenuItem className={menuItemClassName} asChild>
-          <Link to="/hero">
+          <Link to="/about">
             <InfoIcon className="text-current" />O aplikacji
           </Link>
         </DropdownMenuItem>
@@ -137,7 +137,7 @@ export const Menu = ({ onOpenPreferences }: MenuProps) => {
         Wyloguj
       </DropdownMenuItem>
 
-      <p className="px-2 pb-0.5 pt-2.5 text-center text-[10px] font-medium tracking-wide text-muted-foreground">
+      <p className="px-2 pb-0.5 pt-2.5 text-center text-xs font-medium text-muted-foreground">
         Wersja {APP_VERSION}
       </p>
     </DropdownMenuContent>

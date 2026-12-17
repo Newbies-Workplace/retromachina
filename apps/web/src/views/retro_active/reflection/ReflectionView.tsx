@@ -11,6 +11,7 @@ import {
 import { Column } from "@/components/molecules/column/Column";
 import { ColumnInput } from "@/components/molecules/column/ColumnInput";
 import { DraggableColumn } from "@/components/molecules/column/DraggableColumn";
+import { ColumnTabs } from "@/components/molecules/column_tabs/ColumnTabs";
 import { ColumnCards } from "@/components/molecules/dragndrop/ColumnCards";
 import { DraggableCard } from "@/components/molecules/dragndrop/DraggableCard";
 import { Button } from "@/components/ui/button";
@@ -109,11 +110,7 @@ export const ReflectionView: React.FC = () => {
   };
 
   return (
-    <div
-      className={
-        "grid h-full grid-flow-col [grid-auto-columns:minmax(300px,1fr)] gap-0"
-      }
-    >
+    <ColumnTabs columns={displayedColumns} className={"h-full gap-0"}>
       {displayedColumns.map((column) => {
         const columnCards = cards.filter((c) => c.columnId === column.id);
 
@@ -187,6 +184,9 @@ export const ReflectionView: React.FC = () => {
                               <Button
                                 size={"icon"}
                                 variant={"destructive"}
+                                className={
+                                  "transition-opacity [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover/card:opacity-100 [@media(hover:hover)]:group-focus-within/card:opacity-100"
+                                }
                                 aria-label={"Usuń kartę"}
                                 data-testid="card-delete"
                                 onClick={() => deleteCard(card.id)}
@@ -204,6 +204,6 @@ export const ReflectionView: React.FC = () => {
           </DraggableColumn>
         );
       })}
-    </div>
+    </ColumnTabs>
   );
 };

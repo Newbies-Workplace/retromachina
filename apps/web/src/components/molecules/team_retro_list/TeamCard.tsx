@@ -45,6 +45,8 @@ import {
 import { useDebounce } from "@/hooks/useDebounce";
 import { useTeamRole } from "@/hooks/useTeamRole";
 
+const TILE = "flex-row sm:flex-col min-h-20 sm:min-h-24 gap-2 text-base";
+
 interface TeamRetroListProps {
   teamName: string;
   teamId: string;
@@ -60,7 +62,8 @@ export const TeamCard: React.FC<TeamRetroListProps> = ({
   const { role } = useTeamRole(teamId);
   const [retros, setRetros] = useState<RetroResponse[]>([]);
   const [teamUsers, setTeamUsers] = useState<UserInTeamResponse[]>();
-  const isAnyRetroRunning = retros.findIndex((a) => a.is_running) !== -1;
+  const runningRetro = retros.find((retro) => retro.is_running);
+  const isAnyRetroRunning = Boolean(runningRetro);
 
   useEffect(() => {
     RetroService.getRetrosByTeamId(teamId)
@@ -80,7 +83,7 @@ export const TeamCard: React.FC<TeamRetroListProps> = ({
     <div
       data-testid={`team-${teamName}`}
       className={
-        "flex flex-col w-full p-4 sm:p-5 gap-4 bg-card rounded-xl border border-border/70 shadow-sm"
+        "flex flex-col w-full p-4 sm:p-5 gap-4 bg-card rounded-xl border-2 border-border shadow-md"
       }
     >
       <div
@@ -90,7 +93,7 @@ export const TeamCard: React.FC<TeamRetroListProps> = ({
       >
         <div
           className={
-            "flex flex-row flex-wrap gap-2 font-bold text-xl items-center"
+            "flex flex-row flex-wrap gap-3 font-semibold text-2xl items-center"
           }
         >
           {teamName}
@@ -114,10 +117,16 @@ export const TeamCard: React.FC<TeamRetroListProps> = ({
           )}
         </div>
 
-        <div className={"flex flex-wrap justify-end gap-2"}>
+        {/* One even row on phones instead of wrapping into an orphaned icon. */}
+        <div
+          className={
+            "grid auto-cols-fr grid-flow-col gap-2 sm:flex sm:flex-wrap sm:justify-end [&>button]:max-sm:h-auto [&>button]:max-sm:flex-col [&>button]:max-sm:gap-1 [&>button]:max-sm:rounded-lg [&>button]:max-sm:py-2 [&>button]:max-sm:text-xs [&>button>svg]:max-sm:order-first"
+          }
+        >
           {role !== "USER" && (
             <Button
               data-testid="edit-team"
+              variant="outline"
               onClick={() => navigate(`/team/${teamId}/edit`)}
               size="sm"
             >
@@ -127,6 +136,7 @@ export const TeamCard: React.FC<TeamRetroListProps> = ({
           )}
           <Button
             data-testid="retro-archive"
+            variant="outline"
             onClick={() => navigate(`/team/${teamId}/archive`)}
             size="sm"
           >
@@ -135,6 +145,7 @@ export const TeamCard: React.FC<TeamRetroListProps> = ({
           </Button>
           <Button
             data-testid="open-reflection-cards-shelf"
+            variant="outline"
             onClick={() => openReflectionCardsShelfClick()}
             size="sm"
           >
@@ -146,9 +157,17 @@ export const TeamCard: React.FC<TeamRetroListProps> = ({
             <Dialog>
               <DialogTrigger
                 render={
-                  <Button data-testid="open-slot-machine" size="icon">
+                  <Button
+                    data-testid="open-slot-machine"
+                    variant="outline"
+                    size="icon"
+                    className="max-sm:w-auto"
+                  >
                     <span className="sr-only">Wylosuj osobę</span>
                     <SlotMachineIcon className={"size-4"} />
+                    <span aria-hidden className="sm:hidden">
+                      Losuj
+                    </span>
                   </Button>
                 }
               />
@@ -159,56 +178,59 @@ export const TeamCard: React.FC<TeamRetroListProps> = ({
       </div>
 
       <div className={"grid grid-cols-1 gap-2 sm:grid-cols-3"}>
-        <Button
-          data-testid="task-list"
-          className={"flex-row sm:flex-col min-h-20 sm:min-h-24"}
-          onClick={() => navigate(`/team/${teamId}/board`)}
-        >
-          Lista zadań
-          <ClipboardIcon className={"min-size-6 size-6"} />
-        </Button>
-
-        <Button
-          data-testid="planning-poker"
-          className={
-            "flex-row sm:flex-col min-h-20 sm:min-h-24 bg-secondary/60 text-secondary-foreground"
-          }
-          onClick={() => navigate(`/${teamId}/poker`)}
-        >
-          Planning Poker
-          <SpadeIcon />
-        </Button>
+        {runningRetro && (
+          <Button
+            data-testid="current-retro"
+            className={
+              "flex-row sm:flex-col min-h-20 sm:min-h-24 gap-1 border-2 border-destructive bg-note text-base text-foreground hover:bg-note"
+            }
+            onClick={() => navigate(`/retro/${runningRetro.id}/reflection`)}
+          >
+            <span
+              className={
+                "flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-destructive-text"
+              }
+            >
+              <span
+                aria-hidden
+                className={"size-2 animate-pulse rounded-full bg-destructive"}
+              />
+              Na antenie
+            </span>
+            Retro w trakcie
+          </Button>
+        )}
 
         {role !== "USER" && !isAnyRetroRunning && (
           <Button
             data-testid="create-retro"
-            variant={"destructive"}
-            className={"flex-row sm:flex-col min-h-20 sm:min-h-24"}
+            className={TILE}
             onClick={() => navigate(`/retro/create?teamId=${teamId}`)}
           >
-            Nowe Retro
             <PlusIcon className={"min-size-6 size-6"} />
+            Nowe retro
           </Button>
         )}
 
-        {retros.map((retro) => {
-          if (retro.is_running) {
-            return (
-              <Button
-                data-testid="current-retro"
-                key={retro.id}
-                className={
-                  "flex-row sm:flex-col min-h-20 sm:min-h-24 bg-background text-foreground border-2 border-destructive"
-                }
-                onClick={() => navigate(`/retro/${retro.id}/reflection`)}
-              >
-                Retro <br />w trakcie
-              </Button>
-            );
-          } else {
-            return null;
-          }
-        })}
+        <Button
+          data-testid="task-list"
+          variant={"outline"}
+          className={`${TILE} bg-note`}
+          onClick={() => navigate(`/team/${teamId}/board`)}
+        >
+          <ClipboardIcon className={"min-size-6 size-6"} />
+          Lista zadań
+        </Button>
+
+        <Button
+          data-testid="planning-poker"
+          variant={"outline"}
+          className={`${TILE} bg-note`}
+          onClick={() => navigate(`/${teamId}/poker`)}
+        >
+          <SpadeIcon className={"min-size-6 size-6"} />
+          Planning Poker
+        </Button>
       </div>
     </div>
   );

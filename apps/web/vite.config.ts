@@ -28,6 +28,11 @@ export default defineConfig(() => {
       include: ["shared/**"],
       force: true,
     },
+    ssr: {
+      // react-router is hoisted to the root node_modules next to another
+      // React copy; bundle it so the prerender uses the app's React.
+      noExternal: ["react-router"],
+    },
     envDir: "../",
     root: "src",
     build: {

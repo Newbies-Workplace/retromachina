@@ -35,7 +35,7 @@ test("archive lists the running retro and then the finished one", async ({
   await expect(archive.currentRetroLocator).toHaveCount(0);
   await expect(archive.finishedRetrosLocator).toHaveCount(1);
   await expect(archive.finishedRetrosLocator).toHaveText(
-    /^Retro \d{2}\.\d{2}\.\d{4}$/,
+    /^Retro \d{2}\.\d{2}\.\d{4} \d{2}:\d{2}/,
   );
 
   await archive.finishedRetrosLocator.click();

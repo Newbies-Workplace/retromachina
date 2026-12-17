@@ -6,6 +6,7 @@ import helmet from "helmet";
 import { AppModule } from "./app.module";
 import { ForbiddenExceptionFilter } from "./common/ForbiddenExceptionFilter";
 import { NotFoundExceptionFilter } from "./common/NotFoundExceptionFilter";
+import { PrismaNotFoundExceptionFilter } from "./common/PrismaNotFoundExceptionFilter";
 
 const morgan = require("morgan");
 
@@ -35,6 +36,7 @@ async function bootstrap() {
   app.useGlobalFilters(
     new ForbiddenExceptionFilter(),
     new NotFoundExceptionFilter(),
+    new PrismaNotFoundExceptionFilter(),
   );
   app.useWebSocketAdapter(new IoAdapter(app));
   app.enableCors({

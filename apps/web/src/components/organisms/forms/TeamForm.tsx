@@ -1,3 +1,4 @@
+import { FlameIcon } from "lucide-react";
 import type React from "react";
 import { useState } from "react";
 import { InviteResponse } from "shared/model/invite/Invite.response";
@@ -56,9 +57,12 @@ export const TeamForm: React.FC<TeamFormProps> = ({
       </PageCardHeader>
 
       <PageCardContent className={"grow justify-between"}>
-        <div className={"flex flex-col"}>
-          <h1>Team</h1>
+        <div className={"flex flex-col gap-1.5"}>
+          <label htmlFor="team-name" className={"font-semibold"}>
+            Nazwa zespołu
+          </label>
           <Input
+            id="team-name"
             data-testid={"team-name"}
             value={name}
             onChange={(event) => setName(event.target.value)}
@@ -73,21 +77,26 @@ export const TeamForm: React.FC<TeamFormProps> = ({
           }}
         />
         {!team && (
-          <span className={"opacity-40 text-xs"}>
-            (Link będzie aktywny po zapisaniu zespołu)
-          </span>
+          <p className={"text-sm text-muted-foreground"}>
+            Link zacznie działać po zapisaniu zespołu.
+          </p>
         )}
 
         {team && (
           <>
-            <div className={"flex flex-col"}>
-              <h1>Członkowie</h1>
+            <div className={"flex flex-col gap-1.5"}>
+              <h2 className={"font-semibold"}>Członkowie</h2>
               <TeamMemberPicker teamId={team.id} />
             </div>
             <Dialog>
               <DialogTrigger
                 render={
-                  <Button type="button" variant="outline">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    className={"self-start"}
+                  >
+                    <FlameIcon aria-hidden="true" className={"size-4"} />
                     Zarządzaj rozgrzewkami
                   </Button>
                 }
@@ -105,23 +114,36 @@ export const TeamForm: React.FC<TeamFormProps> = ({
           </>
         )}
 
-        <div className={"flex justify-between gap-2 mt-auto w-full"}>
-          {deletable ? (
+        <div className={"mt-auto flex w-full justify-end"}>
+          <Button data-testid={"save-team"} onClick={onSubmitClick}>
+            Zapisz
+          </Button>
+        </div>
+
+        {deletable && (
+          <section
+            aria-labelledby="team-danger-zone"
+            className={
+              "flex flex-wrap items-center justify-between gap-3 rounded-lg border-2 border-dashed border-destructive/60 p-3"
+            }
+          >
+            <div className={"flex flex-col"}>
+              <h2 id="team-danger-zone" className={"font-semibold"}>
+                Strefa niebezpieczna
+              </h2>
+              <p className={"text-sm text-muted-foreground"}>
+                Tej operacji nie da się cofnąć.
+              </p>
+            </div>
             <Button
               data-testid={"remove-team"}
               variant={"destructive"}
               onClick={onDelete}
             >
-              Usuń
+              Usuń zespół
             </Button>
-          ) : (
-            <div />
-          )}
-
-          <Button data-testid={"save-team"} onClick={onSubmitClick}>
-            Zapisz
-          </Button>
-        </div>
+          </section>
+        )}
       </PageCardContent>
     </>
   );

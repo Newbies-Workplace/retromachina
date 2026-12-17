@@ -40,7 +40,7 @@ const preview: Preview = {
 
   initialGlobals: {
     backgrounds: {
-      value: "light",
+      value: "background",
     },
   },
 };

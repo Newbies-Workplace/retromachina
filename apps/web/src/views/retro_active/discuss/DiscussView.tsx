@@ -55,8 +55,6 @@ export const DiscussView = () => {
           topicCount={groups.length}
         />
       )}
-
-      <ActionPointsSection />
     </SidebarProvider>
   );
 };
@@ -150,7 +148,7 @@ const CurrentlyDiscussedGroupSection: React.FC<{
   return (
     <div
       className={
-        "pt-4 mx-4 gap-4 flex flex-col grow scrollbar pb-25 sm:justify-center"
+        "pt-4 px-4 gap-4 flex min-w-0 flex-col grow overflow-y-auto scrollbar pb-25"
       }
     >
       <div
@@ -212,6 +210,8 @@ const CurrentlyDiscussedGroupSection: React.FC<{
           <Badge>zagłosowałeś/aś na ten temat</Badge>
         )}
       </div>
+
+      <ActionPointsSection />
     </div>
   );
 };
@@ -260,14 +260,15 @@ const ActionPointsSection: React.FC = () => {
   }, [value]);
 
   return (
-    <Sidebar
-      side={"right"}
-      variant="floating"
-      collapsible={"none"}
-      className={"min-w-(--sidebar-width)"}
+    <section
+      aria-labelledby={"action-points-title"}
+      data-testid="action-points"
+      className={"mx-auto flex w-full max-w-3xl flex-col gap-3"}
     >
-      <SidebarHeader className={"gap-2"}>
-        <span className={"text-xl"}>Action pointy</span>
+      <div className={"flex items-center gap-2"}>
+        <h2 id={"action-points-title"} className={"m-0 text-xl font-semibold"}>
+          Action pointy
+        </h2>
         <div className={"flex min-h-6 gap-1 px-1"} aria-live="polite">
           {usersWritingTasks.slice(0, 8).map((user) => (
             <UserAvatar
@@ -279,83 +280,81 @@ const ActionPointsSection: React.FC = () => {
             />
           ))}
         </div>
+      </div>
 
-        <Textarea
-          value={value}
-          className={"resize-none min-h-20"}
-          onChange={(event) => setValue(event.target.value)}
-          placeholder={"Nowy action point..."}
-          aria-label={"Nowy action point, Enter zapisuje"}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" && !e.shiftKey && !!user) {
-              e.preventDefault();
-              createTask(value, user.id);
-              setValue("");
-            }
-          }}
-        />
-      </SidebarHeader>
+      <Textarea
+        value={value}
+        className={"resize-none min-h-20"}
+        onChange={(event) => setValue(event.target.value)}
+        placeholder={"Nowy action point..."}
+        aria-label={"Nowy action point, Enter zapisuje"}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" && !e.shiftKey && !!user) {
+            e.preventDefault();
+            createTask(value, user.id);
+            setValue("");
+          }
+        }}
+      />
 
-      <SidebarContent className={"pb-25"}>
-        <SidebarGroup className={"flex flex-col gap-2"}>
-          {tasks
-            ?.filter(
-              (actionPoint) => actionPoint.parentCardId === discussionCardId,
-            )
-            .map((actionPoint) => {
-              const author = teamUsers.find(
-                (teamUser) => teamUser.id === actionPoint.ownerId,
-              );
+      <div className={"grid grid-cols-1 gap-2 sm:grid-cols-2"}>
+        {tasks
+          ?.filter(
+            (actionPoint) => actionPoint.parentCardId === discussionCardId,
+          )
+          .map((actionPoint) => {
+            const author = teamUsers.find(
+              (teamUser) => teamUser.id === actionPoint.ownerId,
+            );
 
-              return (
-                <Card id={actionPoint.id} key={actionPoint.id}>
-                  <CardContent
-                    text={actionPoint.description}
-                    editable
-                    onSave={(text) => {
-                      updateTask(actionPoint.id, author?.id ?? null, text);
-                    }}
-                  />
-                  <CardAuthor
-                    author={
-                      author
-                        ? {
-                            avatar: author.avatar_link,
-                            name: author.nick,
-                            id: author.id,
-                          }
-                        : undefined
-                    }
-                    teamUsers={teamUsers.map((user) => ({
-                      id: user.id,
-                      name: user.nick,
-                      avatar: user.avatar_link,
-                    }))}
-                    editable
-                    onUserChange={(ownerId) => {
-                      updateTask(
-                        actionPoint.id,
-                        ownerId,
-                        actionPoint.description,
-                      );
-                    }}
-                  />
-                  <CardActions>
-                    <Button
-                      size={"icon"}
-                      variant={"destructive"}
-                      aria-label={"Usuń action point"}
-                      data-testid="card-delete"
-                      onClick={() => deleteTask(actionPoint.id)}
-                    >
-                      <TrashIcon className={"size-4"} />
-                    </Button>
-                  </CardActions>
-                </Card>
-              );
-            })}
-        </SidebarGroup>
-      </SidebarContent>
-    </Sidebar>
+            return (
+              <Card id={actionPoint.id} key={actionPoint.id}>
+                <CardContent
+                  text={actionPoint.description}
+                  editable
+                  onSave={(text) => {
+                    updateTask(actionPoint.id, author?.id ?? null, text);
+                  }}
+                />
+                <CardAuthor
+                  author={
+                    author
+                      ? {
+                          avatar: author.avatar_link,
+                          name: author.nick,
+                          id: author.id,
+                        }
+                      : undefined
+                  }
+                  teamUsers={teamUsers.map((user) => ({
+                    id: user.id,
+                    name: user.nick,
+                    avatar: user.avatar_link,
+                  }))}
+                  editable
+                  onUserChange={(ownerId) => {
+                    updateTask(
+                      actionPoint.id,
+                      ownerId,
+                      actionPoint.description,
+                    );
+                  }}
+                />
+                <CardActions>
+                  <Button
+                    size={"icon"}
+                    variant={"destructive"}
+                    aria-label={"Usuń action point"}
+                    data-testid="card-delete"
+                    onClick={() => deleteTask(actionPoint.id)}
+                  >
+                    <TrashIcon className={"size-4"} />
+                  </Button>
+                </CardActions>
+              </Card>
+            );
+          })}
+      </div>
+    </section>
   );
 };

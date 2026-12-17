@@ -12,28 +12,19 @@ interface StageHelpProps {
 
 /**
  * Drawer tucked behind the top edge of the retro toolbar: only its tab shows
- * until hover, keyboard focus or a click slides the help for the current
- * stage up out of the toolbar. Place it with `absolute bottom-full` on a
- * wrapper around the toolbar.
+ * until a click slides the help for the current stage up out of the toolbar.
+ * A second click, moving the pointer away, Escape or focus leaving closes it.
+ * Place it with `absolute bottom-full` on a wrapper around the toolbar.
  */
 export const StageHelp: React.FC<StageHelpProps> = ({
   roomState,
   className,
 }) => {
-  const [hovered, setHovered] = useState(false);
-  const [focused, setFocused] = useState(false);
-  const [pinned, setPinned] = useState(false);
-  const open = hovered || focused || pinned;
+  const [open, setOpen] = useState(false);
   const panelId = useId();
   const stage = RETRO_STAGES.find((s) => s.state === roomState);
 
   if (!stage) return null;
-
-  const close = () => {
-    setPinned(false);
-    setHovered(false);
-    setFocused(false);
-  };
 
   return (
     <div
@@ -43,19 +34,12 @@ export const StageHelp: React.FC<StageHelpProps> = ({
       )}
       data-testid="stage-help-root"
       data-open={open}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      onFocus={(event) => {
-        if (event.target.matches(":focus-visible")) setFocused(true);
-      }}
+      onMouseLeave={() => setOpen(false)}
       onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget)) {
-          setPinned(false);
-          setFocused(false);
-        }
+        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
       }}
       onKeyDown={(event) => {
-        if (event.key === "Escape") close();
+        if (event.key === "Escape") setOpen(false);
       }}
     >
       {/* The tab and the panel slide together; while closed the panel sits
@@ -71,7 +55,7 @@ export const StageHelp: React.FC<StageHelpProps> = ({
           aria-expanded={open}
           aria-controls={panelId}
           data-testid="stage-help"
-          onClick={() => setPinned((value) => !value)}
+          onClick={() => setOpen((value) => !value)}
           className={
             "pointer-events-auto flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-t-lg border-2 border-b-0 border-walnut-deep bg-walnut px-3 text-xs font-semibold text-secondary-foreground transition-colors hover:bg-walnut-deep aria-expanded:bg-walnut-deep focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-ring"
           }
